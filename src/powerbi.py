@@ -1,7 +1,7 @@
 """Excel por país y empresa para Power BI: data/powerbi/<pais>/<empresa>.xlsx.
 
-Contrato (specs/tech-stack.md, tabla "Excel para Power BI"): 16 columnas, en ese
-orden, con tipos fijos. Sin transformaciones: los valores vienen del master ya
+Contrato (specs/tech-stack.md): 16 columnas comunes y fuente_url en los cuatro
+países actualizables. Los valores vienen del master ya
 normalizado. Las filas cargadas a mano (competencia_human.xlsx) se suman a su
 país y empresa (R5.2).
 """
@@ -47,7 +47,9 @@ POWERBI_COLUMNS = [
     "tipo_presentacion",
     "proteina_pct",
 ]
-TEXT_COLUMNS = [c for c in POWERBI_COLUMNS if c not in BOOLEAN_COLUMNS + DECIMAL_COLUMNS]
+PAISES_CON_FUENTE = {"honduras", "mexico", "nicaragua", "panama"}
+COLUMNAS_CON_FUENTE = POWERBI_COLUMNS + ["fuente_url"]
+TEXT_COLUMNS = [c for c in COLUMNAS_CON_FUENTE if c not in BOOLEAN_COLUMNS + DECIMAL_COLUMNS]
 
 _TRUE = {"true", "1", "1.0", "si", "sí", "yes"}
 _FALSE = {"false", "0", "0.0", "no"}
@@ -101,10 +103,9 @@ def _texto(valor):
 
 
 def a_contrato(df: pd.DataFrame) -> pd.DataFrame:
-    """Devuelve el DataFrame con exactamente POWERBI_COLUMNS, tipado.
-    Vacío queda vacío (None); nunca se inventa un valor."""
+    """Tipa las columnas del anexo regional. Vacío queda vacío (None)."""
     salida = pd.DataFrame(index=df.index)
-    for col in POWERBI_COLUMNS:
+    for col in COLUMNAS_CON_FUENTE:
         if col in df.columns:
             serie = df[col]
         else:
@@ -113,9 +114,11 @@ def a_contrato(df: pd.DataFrame) -> pd.DataFrame:
             salida[col] = serie.map(_bool).astype(object)
         elif col in DECIMAL_COLUMNS:
             salida[col] = serie.map(_decimal).astype(object)
+        elif col == "fuente_url":
+            salida[col] = serie.map(schema.enlace_web).astype(object)
         else:
             salida[col] = serie.map(_texto).astype(object)
-    return salida[POWERBI_COLUMNS]
+    return salida
 
 
 def filas_humanas(path: Path | None = HUMAN_PATH) -> pd.DataFrame:
@@ -149,7 +152,7 @@ def _escribir_xlsx(df: pd.DataFrame, path: Path) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "datos"
-    ws.append(POWERBI_COLUMNS)
+    ws.append(list(df.columns))
     for fila in df.itertuples(index=False):
         ws.append([None if (v is None or (isinstance(v, float) and pd.isna(v))) else v for v in fila])
     wb.save(path)
@@ -170,7 +173,8 @@ def escribir_todo(master: pd.DataFrame, out_dir: Path = POWERBI_DIR, human_path:
     escritos = []
     for (pais, empresa), grupo in todo.groupby(["pais", "empresa"], sort=True):
         ruta = Path(out_dir) / str(pais) / f"{empresa}.xlsx"
-        _escribir_xlsx(grupo.reset_index(drop=True), ruta)
+        columnas = COLUMNAS_CON_FUENTE if pais in PAISES_CON_FUENTE else POWERBI_COLUMNS
+        _escribir_xlsx(grupo[columnas], ruta)
         escritos.append(ruta)
     # Un par (pais, empresa) que ya no existe no debe quedar publicado con datos viejos.
     for viejo in Path(out_dir).glob("*/*.xlsx"):

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
 # Orden exacto de columnas para todos los CSV (por empresa y master.csv).
 # Paises validos para la columna "pais" (docs/historico/PLAN_REGIONAL.md 2.1): pais donde se
@@ -56,6 +57,20 @@ SCHEMA_COLUMNS = [
 NUMERIC_COLUMNS = ["particula_min_mm", "particula_max_mm", "empaque_kg", "proteina_pct"]
 
 _PROTEINA_NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def enlace_web(valor) -> str | None:
+    """Conserva el enlace de origen; una nota como 'revision manual' no es URL."""
+    if not isinstance(valor, str):
+        return None
+    texto = valor.strip()
+    if any(c.isspace() for c in texto):
+        return None
+    try:
+        url = urlsplit(texto)
+        return texto if url.scheme in {"http", "https"} and url.hostname else None
+    except ValueError:
+        return None
 
 
 def normalize_proteina(valor) -> float | None:

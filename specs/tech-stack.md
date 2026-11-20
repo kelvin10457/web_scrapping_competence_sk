@@ -25,7 +25,7 @@ Una fila por **SKU** (un tamaño de pellet concreto) cuando la fuente lo publica
 
 ### Excel para Power BI: `data/powerbi/<pais>/<empresa>.xlsx`
 
-Para Ecuador la fuente publicada es el cierre verificado en `data/cierres/ecuador/` (decisión 2026-11-19), con el mismo contrato de columnas. `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. Los seis libros definitivos y sus huellas quedan versionados; ni la publicación ni la limpieza de salidas deben alcanzarlos.
+Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16 y su fuente publicada es el cierre verificado en `data/cierres/ecuador/` (decisión 2026-11-19). `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. Los seis libros definitivos y sus huellas quedan versionados; ni la publicación ni la limpieza de salidas deben alcanzarlos.
 
 | Columna | Tipo | Valores |
 |---|---|---|
@@ -45,12 +45,13 @@ Para Ecuador la fuente publicada es el cierre verificado en `data/cierres/ecuado
 | `particula_max_mm` | número decimal | Extremo superior |
 | `tipo_presentacion` | texto | `Extruido`, `Granulado`, `Líquido`, `Microencapsulado`, `Microextruido`, `Microgranulado`, `Microparticulado`, `Nauplios de artemia`, `Otro`, `Pellet`, `Polvo`, `Quistes de artemia`, `Suspensión`. Un valor fuera de esta lista **no es un error**: se conserva y se avisa |
 | `proteina_pct` | número decimal | Porcentaje tal cual: `35`, `37.5` (no `0.375`). Los parsers lo asignan con `schema.normalize_proteina` (acepta coma decimal; ambiguo o fuera de (1, 100] → vacío) |
+| `fuente_url` (sólo Honduras, México, Nicaragua y Panamá) | texto | Enlace HTTP(S) de la fila original, también en cargas manuales. Celda vacía si no hay enlace. |
 
 Incluye las filas cargadas a mano (`competencia_human.xlsx`) para ese país y empresa.
 
 ### Columnas solo internas (CSV en `data/processed/<pais>/<empresa>.csv`)
 
-`empaque_kg`, `fuente_url` y `fecha_extraccion`, además de `_conflictos.csv` y `master.csv` (unión de todo, usada por la GUI y por `merge_human`).
+`empaque_kg` y `fecha_extraccion`, además de `_conflictos.csv` y `master.csv` (unión de todo, usada por la GUI y por `merge_human`). En Ecuador, `fuente_url` también queda sólo en los datos internos.
 
 ### Regla de las `etapa_*`: `schema.detectar_etapas`
 

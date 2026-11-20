@@ -4,7 +4,7 @@
 
 Para que la gerencia de Skretting pueda **compararse contra la competencia en Power BI**: qué alimento para camarón vende cada empresa, en qué país, para qué etapa, con qué proteína, de qué tamaño de pellet y en qué presentación.
 
-El proyecto genera **un Excel por país y empresa** (`data/powerbi/<pais>/<empresa>.xlsx`), con columnas idénticas y tipos fijos. Esos archivos se unen en Power BI. Al tener archivos separados, si una fuente falla o trae datos raros, el error queda aislado en su propio archivo y no contamina el resto.
+El proyecto genera **un Excel por país y empresa** (`data/powerbi/<pais>/<empresa>.xlsx`), con 16 columnas comunes de tipos fijos y una columna adicional de fuente en los cuatro países actualizables. Esos archivos se anexan por nombre de columna al cierre definitivo de Ecuador en Power BI. Al tener archivos separados, si una fuente falla o trae datos raros, el error queda aislado en su propio archivo y no contamina el resto.
 
 ## Para quién
 

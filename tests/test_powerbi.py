@@ -1,4 +1,6 @@
 """R5.1 / R5.2: Excel por país y empresa para Power BI (contrato de columnas y tipos)."""
+from pathlib import Path
+
 import pandas as pd
 import pytest
 from openpyxl import load_workbook
@@ -77,7 +79,8 @@ def test_contrato_de_columnas_y_tipos_en_el_xlsx(tmp_path):
     for archivo in sorted(root.glob("*/*.xlsx")):
         ws = load_workbook(archivo, read_only=True).active
         filas = list(ws.iter_rows(values_only=True))
-        assert list(filas[0]) == powerbi.POWERBI_COLUMNS
+        extras = ["fuente_url"] if archivo.parent.name == "mexico" else []
+        assert list(filas[0]) == powerbi.POWERBI_COLUMNS + extras
         tipos = []
         for col_idx, col in enumerate(powerbi.POWERBI_COLUMNS):
             valor = next((r[col_idx] for r in filas[1:] if r[col_idx] is not None), None)
@@ -147,6 +150,28 @@ def test_valor_no_convertible_queda_vacio_y_se_avisa():
     assert df.loc[0, "etapa_larva"] is None
     assert any("35%" in a for a in powerbi.AVISOS)
     assert any("quizas" in a for a in powerbi.AVISOS)
+
+
+def test_fuente_url_por_fila_incluida_carga_manual(tmp_path):
+    # CSV real con distintas fichas de productos de la misma empresa.
+    csv = Path(__file__).resolve().parents[1] / "data/processed/mexico/vimifos.csv"
+    master = pd.read_csv(csv, dtype=str).drop_duplicates("fuente_url")
+    humano = tmp_path / "humano.xlsx"
+    manuales = master.iloc[[0] * 3].copy()
+    manuales["pais"] = "nicaragua"
+    url = master.iloc[0]["fuente_url"]
+    manuales["fuente_url"] = [url, None, "revision manual"]
+    manuales.to_excel(humano, index=False)
+    salida = tmp_path / "powerbi"
+    powerbi.escribir_todo(master, salida, human_path=humano)
+    for pais, urls in [("mexico", list(master.fuente_url)), ("nicaragua", [url, None, None])]:
+        wb = load_workbook(salida / pais / "Vimifos.xlsx", read_only=True)
+        try:
+            filas = iter(wb["datos"].values)
+            assert list(next(filas)) == powerbi.POWERBI_COLUMNS + ["fuente_url"]
+            assert [fila[-1] for fila in filas] == urls
+        finally:
+            wb.close()
 
 
 def test_reasignar_pais_no_deja_archivo_viejo(tmp_path):
