@@ -31,6 +31,20 @@ Buscado: registro público de alimentos para animales (MIDA / APA) y catálogos 
 
 No apareció ningún distribuidor de alimentos de hatchery con ficha pública. Detalle en `specs/features/R11.1-hatchery/hallazgos.md`.
 
+## R13.4 (2026-11-20)
+
+Verificación del surtido panameño vía fuentes públicas. Investigación: sin scraping, sin publicación de filas nuevas (`data/powerbi/panama/` sin cambios). Fixtures: `tests/fixtures/panama/` (descargados LIVE el 2026-11-20). Tests: `tests/test_r13_4_panama.py`. Detalle: `specs/features/R13.4-panama/`.
+
+### Zeigler — surtido en Panamá acreditado vía Prilabsa Panamá
+- **Prilabsa Panama, S.A.** activa: Dunsguide (id 16, fundada el 1 ene 2017); oficina en **Panapark Free Zone, Vía Panamericana, Corregimiento Pacora, Galeras 11 y 12** — bloque PANAMÁ del catálogo Octubre de Prilabsa (`tests/fixtures/panama/CATALOGO_PRODUCTOS_OCTUBRE_PRILABSA_2025.pdf`, +507 636 01820); Instagram ("Visítanos en #Panamá en Panamark Free Zone..."); LinkedIn Prilabsa.
+- **Zeigler es distribuidor exclusivo de Prilabsa**: anuncio de Zeigler ("The launch took place at the Puerto Lucía Yacht Club in Salinas on May 8 and was sponsored by Prilabsa, exclusive distributor of Zeigler Bros., Inc."); LinkedIn Zeigler (nov 2026): "Connecting with Our Customers in #Panamá 🦐🇵🇦 Zeigler's Diego Flores recently had the opportunity to visit key hatcheries across Panama, alongside our valued distributor...".
+- **Productos de Zeigler listados por Prilabsa**: fichas DDG `productos.prilabsa.com` (Al022: "Dieta premium desarrollada por Zeigler Bros. Inc. (EE. U.S.), formulada específicamente para la alimentación de camarones desde la fase Zoea (Z) hasta Postlarval (PL)..."; Al007: "Dieta líquida microencapsulada formulada por Zeigler Bros. Inc. (EE. U.S.)..."); catálogo Octubre de Prilabsa: LARVA Z - PLUS, LARVA AP 100, EZ ARTEMIA ULTRA, EZ LARVA, SHRUM... SHRIMP MEAL STARTER 55-15, "30 a 45 días de cultivo, ZEIGLER crea el PRE-MIX SHRIMP PL" (REQ-1).
+
+### Excelente Camarón (Avícola Grecia)
+- **Registro MIDA vigente (fuente vivo): RA-2447-23 — EXCELLENT CAMARÓN**, clasificación ALIMENTO BALANCEADO, **AVÍCOLA GRECIA, S.A.**, vigencia **2028-04-10**. Verificado contra `tests/fixtures/panama/Alimentos-nacionales-vigentes-2026-1_live.pdf` (idéntico al PDF de R8.9: `tests/fixtures/mida/Alimentos-nacionales-vigentes-2026-1.pdf`). (REQ-2)
+- Avícola Grecia S.A.: empresa agroindustrial veragüense (Grupo Athanasiadis Ramos; DDG: paginasamarillas, cybo, nexdu, EMIS, PANAMA Emprende — RUC 8837 98-91084, ubicación Veraguas Santiago, Oper. de 10/01/84, DGPE/Cile; línea "Camarones La Corosita", finca de 450 ha / 50 lagos).
+- **Ficha/oferta comercial: no se encontró** en fuentes públicas (catálogos de Prilabsa: 0 menciones; PGA vivo: 0 menciones; sitio de Avícola Grecia no responde, HTTP 500). Candidato documentado, sin fila (REQ-3).
+
 ## Fuentes encontradas el 2026-11-19
 
 **MateMAX (R12.2, `--pais panama --empresa farallon`).** La [ficha comercial de Sea Technology](https://seatechpanama.com/matemax/) describe un alimento **extruido semihúmedo** para **reproductores de camarón en maduración**. Las cajas de 1 y 2 kg y los baldes de 10 kg son empaques de un solo producto. No se publican porcentaje de proteína ni calibre: ambos quedan vacíos. El [registro MIDA/PGA](https://mida.gob.pa/wp-content/uploads/2026/01/Alimentos-registrados-en-PGA.pdf) acredita al titular **Farallon Aquaculture**, RA-2550-25, vigente hasta el 2030-12-09. Se publica una fila en `data/powerbi/panama/Farallon Aquaculture.xlsx`.
