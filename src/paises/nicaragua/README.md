@@ -25,3 +25,21 @@ Sin fuente técnica nueva (research con Codex).
 ## Hatchery / competencia de Ignis e InVita, R11.1 (2026-11-09)
 
 No apareció ningún distribuidor de alimentos de hatchery con ficha pública. Detalle en `specs/features/R11.1-hatchery/hallazgos.md`.
+
+## R13.3 — investigación, Nicaragua (2026-11-20)
+
+Búsquedas realizadas (DDG html + r.jina.ai + webfetch):
+
+| Candidato | Evidencia | Dato |
+|---|---|---|
+| Prilacentro S.A. (anunciado) | https://w.zeiglerfeed.com/where-to-buy/ — HTML “Nicaragua: Prilacentro S.A. +505-2341-7152 informacion@prilabsa.com.hn” | Managua; Zeigler Licensee; distribuye Zeigler |
+| Acuapesca (candidata sin evidencia local) | DDG “Aquapesca shrimp feed Nicaragua” → https://acuapesca.com/ (Perú; productos Tallo Coral/Tallo Solo; RUC 20136740351) | sin oferta local identificada en Nicaragua |
+| Servigroup S.A. (registro) | https://servigroups.com/sobre-nosotros — “Nicaragua: Servigroup S.A RUC: J0310000354588” | entidad publicada bajo Nicaragua; catálogo compartido (INVE, etc.) — no prueba surtido local |
+| Megasupply (presencia local) | https://www.linkedin.com/company/megasupplyusa (Honduras, Nicaragua & Panama; “Chinandega, Kissinger”); https://www.megasupply.com/about-us/; https://www.facebook.com/MegasupplyNic | Roth (feed, probióticos, equipos); línea local |
+| Sahlman Seafoods of Nicaragua S.A. (oferta verificada) | https://sahlmanseafood.com.ni/productos.php (Camarón Entero de Cultivo 1kg/2kg/4lb; Camarón Cola Shell-on 2kg/4lb/5lb; marca BeeGee); /contacto.php (km. 138 Carretera Chinandega El Viejo); https://www.yelu.com.ni/company/8560/SAHLMAN_SEAFOODS_OF_NICARAGUA_SA | empresa local |
+| Camarones Nica Managua | https://www.facebook.com/camaronesnica505 | FB público |
+| INPESCA (candidata, sitio bloqueado) | DDG jina “Aquapesca shrimp feed Nicaragua” → INPESCA, govserv, facebook/inpescaNic — “PLANTAS PROCESADORAS PURÍSIMAS” | institución pública |
+| CAMANICA — Camarones de Nicaragua S.A. (candidata, sitio bloqueado) | https://interfishmarket.com/en/company.aspx?id=108553 | marketplace |
+| CEFAS — caf.com.ni/venta-local (candidata, bloqueado) | DDG jina “feed para camarón Managua Nicaragua” → caf.com.ni/venta-local | Managua |
+
+Vacío antes que inferir: los candidatos sin evidencia local quedan sin oferta publicada. Detalle: `specs/features/R13.3-nicaragua/validation.md`.
