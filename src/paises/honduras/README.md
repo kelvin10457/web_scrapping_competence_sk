@@ -41,3 +41,28 @@ No apareció ningún distribuidor de alimentos de hatchery con ficha pública. D
 | [Bio-Marine Premium Black](https://aquafauna.com/biomarine-premiumblack) | Bio-MarinePB-1 a -5: los mismos cinco rangos, con códigos distintos | >54 % |
 
 **Aquafeed S.A. de C.V.** figura como proveedor de alimento balanceado para peces y camarones en el [directorio oficial de la Secretaría de Desarrollo Económico](https://pgice.sde.gob.hn/bd-exportadores/aquafeed-s-a-de-c-v/). No da nombres comerciales, % ni tallas. Contacto de catálogo: `erik.flores@aquafeedhn.com`. Pedir la línea de camarón que se vende **en Honduras**, separada de exportaciones y alimento para peces.
+
+## R12.3 — Verificación del surtido hondureño (2026-11-20)
+
+**Aquafauna: distribuidor confirmado; venta local confirmada para 0 de las 12 variantes.** El [directorio de Aquafauna](https://www.aquafauna.com/distributors/honduras) y la [página de productos de Bio Larva](https://biolarvaaquaculture.com/productos.html) coinciden en dirección y teléfono. La página local ofrece nauplios, postlarvas y camarón procesado. Sus tallas son conteos de camarones por libra o kilo, no calibres de alimento. Tampoco se encontró una oferta hondureña buscando por código y nombre junto con «Honduras», «Choluteca» y «Marcovia».
+
+Referencias para cotejar con una lista o cotización fechada de Bio Larva. **Todos los nombres, códigos y calibres de la tabla son del fabricante**; la fuente hondureña no identifica ninguna de estas variantes.
+
+| Nombre en ficha | Código de catálogo | Calibre (µm) |
+|---|---|---:|
+| [Micro-Mac](https://www.aquafauna.com/biomarine-micromac) 30 | ABM-99 | 5–50 |
+| Micro-Mac 70 | ABM-100 | 50–100 |
+| [Bio-Marine](https://www.aquafauna.com/biomarine), talla 1 | Bio-Marine-1 | 50–100 |
+| Bio-Marine, talla 2 | Bio-Marine-2 | 100–200 |
+| Bio-Marine, talla 3 | Bio-Marine-3 | 200–300 |
+| Bio-Marine, talla 4 | Bio-Marine-4 | 300–500 |
+| Bio-Marine, talla 5 | Bio-Marine-5 | 500–800 |
+| [Bio-Marine Premium Black](https://www.aquafauna.com/biomarine-premiumblack), talla 1 | Bio-MarinePB-1 | 50–100 |
+| Bio-Marine Premium Black, talla 2 | Bio-MarinePB-2 | 100–200 |
+| Bio-Marine Premium Black, talla 3 | Bio-MarinePB-3 | 200–300 |
+| Bio-Marine Premium Black, talla 4 | Bio-MarinePB-4 | 300–500 |
+| Bio-Marine Premium Black, talla 5 | Bio-MarinePB-5 | 500–800 |
+
+Sólo una lista o cotización local permitiría identificar cuáles de esos códigos vende Bio Larva. Un calibre compartido no identifica el producto: 50–100 µm figura en tres referencias distintas. Por decisión del usuario no se solicita confirmación comercial ni se publica ninguna de las 12 candidatas.
+
+**Aquafeed: es la planta de Skretting Honduras.** Así la identifica el [comunicado de Skretting sobre la auditoría ASC](https://www.skretting.com/es-ec/noticias-e-historias/asc-honduras); la [lista de plantas del fabricante](https://www.skretting.com/en/this-is-skretting/company-facts) ubica en San Francisco de Yojoa la producción para camarón y tilapia. El [directorio de la SDE](https://pgice.sde.gob.hn/bd-exportadores/aquafeed-s-a-de-c-v/) sólo dice «alimento balanceado para peces y camarones»; el [sitio que enlaza](http://www.aquafeedhn.com) mostró una página de error. No se obtuvo un catálogo para venta interna con nombre, código y calibre. Aunque se obtuviera, no correspondería registrar la línea propia como competencia ([misión](../../../specs/mission.md)).
