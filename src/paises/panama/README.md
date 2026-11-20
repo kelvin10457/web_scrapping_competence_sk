@@ -30,3 +30,9 @@ Buscado: registro público de alimentos para animales (MIDA / APA) y catálogos 
 ## Hatchery / competencia de Ignis e InVita, R11.1 (2026-11-09)
 
 No apareció ningún distribuidor de alimentos de hatchery con ficha pública. Detalle en `specs/features/R11.1-hatchery/hallazgos.md`.
+
+## Fuentes encontradas el 2026-11-19
+
+**MateMAX** ya no depende sólo del registro. La [ficha comercial panameña de Sea Technology](https://seatechpanama.com/matemax/) lo identifica por nombre y uso: alimento **extruido semihúmedo** para **reproductores de camarón en maduración**. Publica cajas de 1 y 2 kg y baldes de 10 kg. Son empaques, no diámetros ni tres SKU. No publica porcentaje de proteína ni calibre; ambos quedarían vacíos. El [registro MIDA/PGA](https://mida.gob.pa/wp-content/uploads/2026/01/Alimentos-registrados-en-PGA.pdf) lo atribuye a **Farallon Aquaculture**, RA-2550-25, hasta 2030-12-09. Sea Technology aporta la evidencia comercial local; no sustituye al titular. Es el primer candidato para ampliar el Excel de Panamá por su trazabilidad en dos fuentes.
+
+**Excellent Camarón**, de **Avícola Grecia**, consta en el [listado nacional MIDA](https://mida.gob.pa/documentos/alimentos-registrados/) con registro RA-2447-23 (hasta 2028-04-10). No se encontró ficha técnica en esta revisión. Usar ese número para solicitar la etiqueta aprobada o un catálogo del titular con proteína, diámetro y etapa; sigue siendo evidencia de registro, no una fuente de esos valores.

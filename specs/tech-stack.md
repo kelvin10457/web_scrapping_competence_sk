@@ -25,6 +25,8 @@ Una fila por **SKU** (un tamaño de pellet concreto) cuando la fuente lo publica
 
 ### Excel para Power BI: `data/powerbi/<pais>/<empresa>.xlsx`
 
+Para Ecuador la fuente publicada es el cierre verificado en `data/cierres/ecuador/` (decisión 2026-11-19), con el mismo contrato de columnas. `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. Los seis libros definitivos y sus huellas quedan versionados; ni la publicación ni la limpieza de salidas deben alcanzarlos.
+
 | Columna | Tipo | Valores |
 |---|---|---|
 | `pais` | texto | `ecuador`, `mexico`, `honduras`, `nicaragua`, `panama` |

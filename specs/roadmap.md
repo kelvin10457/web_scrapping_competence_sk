@@ -105,3 +105,10 @@ Competidores directos de los suplementos LifeStart de Skretting: Ignis (copépod
 - [x] Histórico vs snapshot: cada corrida **reemplaza** a la anterior (ya funcionaba así).
 - [x] Tesseract dentro del `.exe` → R10.1.
 - [x] Agripac Ecuador: 18/38 filas sin proteína quedan vacías; los vacíos se llenan a mano.
+
+## R12 — Ecuador cerrado y ampliación de Centroamérica
+
+- [x] **R12.1** [Cierre definitivo de Ecuador](features/R12.1-cierre-ecuador/): versionar los seis Excel verificados fuera de la salida regenerable y comprobar que publicar otro país no cambia ninguno.
+- [ ] **R12.2** Panamá: incorporar MateMAX a partir de la [ficha de Sea Technology](https://seatechpanama.com/matemax/) y del registro MIDA RA-2550-25. Un producto extruido para reproductores; el empaque no crea tallas. Validar el producto contra ambas fuentes y contrastar también los productos panameños ya cubiertos para completar el control de regresión regional. Evidencia: `src/paises/panama/README.md`.
+- [ ] **R12.3** Honduras: confirmar con evidencia local el surtido de Aquafauna/Bio Larva y obtener el catálogo hondureño de Aquafeed. Comparar nombre, código y calibre con las fichas del fabricante. Las 12 variantes candidatas no se publican sólo por figurar en el catálogo global. Evidencia: `src/paises/honduras/README.md`. Implementar las fuentes confirmadas en fases posteriores.
+- [ ] **R12.4** Trazabilidad en Power BI **sólo fuera de Ecuador** (pedido 2026-11-20): exponer `fuente_url` en los Excel de los países actualizables, usando el enlace que respalda cada fila; si no existe, dejarlo vacío. Al diseñar la fase, validar cómo anexar los dos esquemas en Power BI. Los seis libros del cierre verificado de Ecuador conservan sus 16 columnas y sus huellas: no añadirles una columna, no buscarles URL ni sustituir su evidencia cruzada por una fuente web.
