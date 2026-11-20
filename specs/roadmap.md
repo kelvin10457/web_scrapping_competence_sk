@@ -112,3 +112,13 @@ Competidores directos de los suplementos LifeStart de Skretting: Ignis (copépod
 - [x] **R12.2** [MateMAX en Panamá](features/R12.2-matemax-panama/): una fila de Farallon Aquaculture, extruido para reproductores, contrastada con la ficha de Sea Technology y MIDA RA-2550-25. Empaques sin crear tallas; regresión de AQUANASA y AQUACAMARON verificada.
 - [x] **R12.3** [Surtido de Honduras](features/R12.3-surtido-honduras/): 0 de 12 variantes de Aquafauna con venta local verificable. Se cierra sin contactar a Bio Larva y sin publicar filas. No se obtuvo el catálogo local de Aquafeed; Skretting la identifica como planta propia. [Evidencia](../src/paises/honduras/README.md#r123--verificación-del-surtido-hondureño-2026-11-20).
 - [x] **R12.4** [Trazabilidad en Power BI sólo fuera de Ecuador](features/R12.4-fuente-url-powerbi/): los cuatro países actualizables publican `fuente_url` por fila o vacío. Anexo por nombre validado sobre los Excel reales (857 filas); los seis libros del cierre de Ecuador conservan sus 16 columnas y sus huellas.
+
+## R13 — Ampliar la cobertura comercial fuera de Ecuador
+
+Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de marcas conocidas; registrar país, fabricante, distribuidor, evidencia y pendientes. Un registro, una sucursal o un catálogo internacional por sí solos no acreditan el surtido local.
+
+- [x] **R13.1** [Bernaqua México](features/R13.1-bernaqua-mexico/): nueve fichas de ADM/Malta Texo revisadas, ocho referencias acreditadas, 11 filas con URL y un conflicto PL 50/150 documentado. [Agrodata](https://agrodata.com.mx/products?animal=camaron) ofrece cuatro líneas de Vimifos: fuente de contraste, no fabricante nuevo.
+- [ ] **R13.2** Honduras: verificar INVE vía [Servigroup](https://servigroups.com/product-category/nutricion-y-salud-animal/) ([FRiPPAK Fresh](https://servigroups.com/product/frippak-fresh/), PL, Raceway, BREED-S FRESH); el canal hondureño promociona FRiPPAK. Filtrar equipos y probióticos del catálogo regional.
+- [ ] **R13.3** Nicaragua: investigar Prilacentro y Aquapesca ([directorio Zeigler](https://w.zeiglerfeed.com/where-to-buy/)), Servigroup (sociedad local) y [Megasupply](https://www.megasupply.com/about-us/); buscar oferta local de productos identificables.
+- [ ] **R13.4** Panamá: verificar surtido Zeigler vía Prilabsa Panamá y buscar ficha/oferta de Excellent Camarón, Avícola Grecia, [MIDA](https://mida.gob.pa/documentos/alimentos-registrados/) RA-2447-23.
+- [ ] **R13.5** Revisar cobertura de los cuatro mercados con registros, fabricantes y distribuidores; documentar las candidatas sin resolver y dos rondas de fuentes distintas sin empresas o líneas nuevas antes del cierre.

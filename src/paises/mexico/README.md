@@ -30,3 +30,8 @@ Research con Codex; acceso comprobado con `requests` solo donde dice "verificado
 ## Hatchery / competencia de Ignis e InVita, R11.1 (2026-11-09)
 
 ProAqua `/reed-mariculture/` aporta cinco filas de Reed Mariculture (R11.3): Instant Algae Isochrysis 1800, Tetraselmis 3600, TW 1200, TP 1800 y LPB Frozen Shellfish Diet. Se seleccionan por su aplicación publicada para camarón. Quedan fuera N-Rich (enriquecedores de rotífero), Rotigrow, RotiGreen, Nanno, Rot-Diet, Shelfish Diet 1800 y accesorios. El tamaño celular se convierte de µm a mm tomando la primera dimensión; Isochrysis y Tetraselmis quedan sin tamaño. Solo LPB publica proteína (52%). El empaque en litros queda vacío. Las etapas y la tecnología se detectan sobre el párrafo propio de Instant Algae o la sección Camarón de Aplicaciones en LPB, excluyendo introducción genérica, aplicaciones para bivalvos y tablas de dosis. ARPods no aparece.
+## Bernaqua (R13.1)
+
+`--pais mexico --empresa bernaqua`. El [listado de ADM/Malta Texo](https://www.acuacultura.com.mx/productos-marcas/bernaqua/) es independiente del listado ApiCamarón. De nueve fichas, ocho acreditan alimentación de camarón: Caviar Nature, MeM Camarón, Vitellus, Royal Seafood, Royal Caviar, MeM Nature, Royal Oyster y BioSpheres. Se publican 11 filas: BioSpheres tiene cuatro calibres. Los empaques alternativos no crean filas.
+
+Artemia Cysts copia el texto y el PDF de BioSpheres: no acredita su uso propio. Para MeM Nature la prueba está en el rótulo de la cubeta, verificado por huella de imagen. [Validación por producto y discrepancia PL 50/150](../../../specs/features/R13.1-bernaqua-mexico/validation.md).

@@ -1,0 +1,12 @@
+﻿pais,empresa,nombre_producto,es_producto_de_salud,etapa_reproductores,etapa_larva,etapa_post_larva,etapa_precria,etapa_post_transferencia,etapa_engorde,etapa_skt,tamano_pellet_mm,particula_min_mm,particula_max_mm,tipo_presentacion,empaque_kg,proteina_pct,fuente_url,fecha_extraccion
+mexico,Bernaqua,Bernaqua Caviar Nature,,False,True,True,False,False,False,Hatchery,,,,Microencapsulado,,60,https://www.acuacultura.com.mx/productos/caviar-nature/,2026-11-20
+mexico,Bernaqua,Bernaqua MeM Camarón,,False,True,False,False,False,False,Hatchery,,,,Microextruido,,56,https://www.acuacultura.com.mx/productos/mem-camaron/,2026-11-20
+mexico,Bernaqua,Bernaqua Vitellus Quistes de Artemia,,False,True,False,False,False,False,Hatchery,,,,Quistes de artemia,,50,https://www.acuacultura.com.mx/productos/vitellus-quistes-de-artemia/,2026-11-20
+mexico,Bernaqua,Bernaqua Royal Seafood,,False,False,True,False,False,False,Nursery,,,,Microparticulado,,54,https://www.acuacultura.com.mx/productos/royal-seafood/,2026-11-20
+mexico,Bernaqua,Bernaqua Royal Caviar,,False,True,False,False,False,False,Hatchery,,,,Microencapsulado,,55,https://www.acuacultura.com.mx/productos/royal-caviar/,2026-11-20
+mexico,Bernaqua,Bernaqua MeM NATURE,,False,True,True,False,False,False,Hatchery,,,,Microextruido,,59,https://www.acuacultura.com.mx/productos/mem-nature/,2026-11-20
+mexico,Bernaqua,Bernaqua Royal Oyster,,True,False,False,False,False,False,Grower,3,3,3,Extruido,5,50,https://www.acuacultura.com.mx/productos/royal-oyster/,2026-11-20
+mexico,Bernaqua,Bernaqua BioSpheres PL 150,,False,False,True,False,False,False,Nursery,0.1-0.2,0.1,0.2,,"1,5",55,https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-11-20
+mexico,Bernaqua,Bernaqua BioSpheres PL 300,,False,False,True,False,False,False,Nursery,0.2-0.4,0.2,0.4,,"1,5",55,https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-11-20
+mexico,Bernaqua,Bernaqua BioSpheres Zoea,,False,True,False,False,False,False,Hatchery,0.02-0.06,0.02,0.06,,"0.5,4",55,https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-11-20
+mexico,Bernaqua,Bernaqua BioSpheres Mysis,,False,True,False,False,False,False,Hatchery,0.05-0.1,0.05,0.1,,"0.5,4",55,https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-11-20
