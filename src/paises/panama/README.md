@@ -1,6 +1,6 @@
 # Panamá
 
-**Fuentes automatizadas desde 2026-11-09:** NasaFeed (R8.10) e Italcol (R8.11). Antes: sin fuente pública automatizable (verificado 2026-10-19). No hay fabricante local identificado; los productos llegan importados (Nicovita desde Honduras, BioMar desde Costa Rica, marcas ecuatorianas) y ninguna de esas empresas publica catálogo para Panamá.
+**Fuentes automatizadas:** NasaFeed (R8.10), Italcol (R8.11) y Farallon Aquaculture vía Sea Technology (R12.2).
 
 Los productos se cargan a mano desde la GUI (campo `pais` = `panama`) o en `data/competencia_human.xlsx`. **No se duplican filas de otros países.**
 
@@ -33,6 +33,6 @@ No apareció ningún distribuidor de alimentos de hatchery con ficha pública. D
 
 ## Fuentes encontradas el 2026-11-19
 
-**MateMAX** ya no depende sólo del registro. La [ficha comercial panameña de Sea Technology](https://seatechpanama.com/matemax/) lo identifica por nombre y uso: alimento **extruido semihúmedo** para **reproductores de camarón en maduración**. Publica cajas de 1 y 2 kg y baldes de 10 kg. Son empaques, no diámetros ni tres SKU. No publica porcentaje de proteína ni calibre; ambos quedarían vacíos. El [registro MIDA/PGA](https://mida.gob.pa/wp-content/uploads/2026/01/Alimentos-registrados-en-PGA.pdf) lo atribuye a **Farallon Aquaculture**, RA-2550-25, hasta 2030-12-09. Sea Technology aporta la evidencia comercial local; no sustituye al titular. Es el primer candidato para ampliar el Excel de Panamá por su trazabilidad en dos fuentes.
+**MateMAX (R12.2, `--pais panama --empresa farallon`).** La [ficha comercial de Sea Technology](https://seatechpanama.com/matemax/) describe un alimento **extruido semihúmedo** para **reproductores de camarón en maduración**. Las cajas de 1 y 2 kg y los baldes de 10 kg son empaques de un solo producto. No se publican porcentaje de proteína ni calibre: ambos quedan vacíos. El [registro MIDA/PGA](https://mida.gob.pa/wp-content/uploads/2026/01/Alimentos-registrados-en-PGA.pdf) acredita al titular **Farallon Aquaculture**, RA-2550-25, vigente hasta el 2030-12-09. Se publica una fila en `data/powerbi/panama/Farallon Aquaculture.xlsx`.
 
 **Excellent Camarón**, de **Avícola Grecia**, consta en el [listado nacional MIDA](https://mida.gob.pa/documentos/alimentos-registrados/) con registro RA-2447-23 (hasta 2028-04-10). No se encontró ficha técnica en esta revisión. Usar ese número para solicitar la etiqueta aprobada o un catálogo del titular con proteína, diámetro y etapa; sigue siendo evidencia de registro, no una fuente de esos valores.
