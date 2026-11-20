@@ -66,3 +66,23 @@ Referencias para cotejar con una lista o cotización fechada de Bio Larva. **Tod
 Sólo una lista o cotización local permitiría identificar cuáles de esos códigos vende Bio Larva. Un calibre compartido no identifica el producto: 50–100 µm figura en tres referencias distintas. Por decisión del usuario no se solicita confirmación comercial ni se publica ninguna de las 12 candidatas.
 
 **Aquafeed: es la planta de Skretting Honduras.** Así la identifica el [comunicado de Skretting sobre la auditoría ASC](https://www.skretting.com/es-ec/noticias-e-historias/asc-honduras); la [lista de plantas del fabricante](https://www.skretting.com/en/this-is-skretting/company-facts) ubica en San Francisco de Yojoa la producción para camarón y tilapia. El [directorio de la SDE](https://pgice.sde.gob.hn/bd-exportadores/aquafeed-s-a-de-c-v/) sólo dice «alimento balanceado para peces y camarones»; el [sitio que enlaza](http://www.aquafeedhn.com) mostró una página de error. No se obtuvo un catálogo para venta interna con nombre, código y calibre. Aunque se obtuviera, no correspondería registrar la línea propia como competencia ([misión](../../../specs/mission.md)).
+
+
+## R13.2 — INVE en Honduras, via Servigroup (2026-11-20)
+
+Verificación del canal hondureño: **Servigroup S. de R.L.** (Honduras: Servigroup S. de R.L RTN: 06019013599601; instagram @servigrouphn) — el canal hondureño promociona FRiPPAK: en el catálogo “Nutrición animal” de Servigroup (11 productos) aparece “Frippak Fresh” con “FRiPPAK FRESH Gold es la nueva generación de dietas microencapsuladas…”.
+
+Líneas de INVE verificadas en el catálogo de Servigroup (fixtures reales en `tests/fixtures/inve_servigroup_hn/`):
+
+| Línea | Dato de Servisphere |
+|---|---|
+| Frippak Fresh | TAMAÑOS DISPONIBLES: #1 CAR (5-30 µm), #2 CD (30-90 µm), #3 CD (90-150 µm) |
+| Frippak PL FEEDS (PL) | TAMAÑOS DISPONIBLES: PL + 150 ULTRA PL + 300 ULTRA |
+| Frippak Raceway | Tamaños disponibles: RW+400 |
+| BREED-S FRESH | dieta semi-húmeda para reproductores de camarón que proporciona hasta 70% de la ingesta diaria de materia seca del animal. Los regímenes de alimentación basados en BREED- |
+
+Excluidas del catálogo regional (equipo y probióticos): product_magneta_sep_art.html — SEP-Art HandyMag de INVE Aquaculture; Sanolife MIC / PRO-2 / PRO-W (probásticos, Bacillus).
+
+Fabricante: **INVE** (INVE Aquaculture — Naver AI-search “INVE Frippak”: https://reedmariculture.com/collections/inve-products). Distribuidor en Honduras: Servigroup (+504 9435-2281). Contraste de productos: `specs/features/R13.2-inve-honduras/validation.md` (≥3 productos: Frippak Fresh, Frippak PL FEEDS, Frippak Raceway, BREED-S FRESH).
+
+Pendientes: precios públicos; firma comercial confirmada; tallas por producto donde el sitio no las da (Frippak Raceway RW+400; BREED-S FRESH sin tallas); etapas (ninguno nombra etapa; son feeds); ACV.
