@@ -86,3 +86,7 @@ Excluidas del catálogo regional (equipo y probióticos): product_magneta_sep_ar
 Fabricante: **INVE** (INVE Aquaculture — Naver AI-search “INVE Frippak”: https://reedmariculture.com/collections/inve-products). Distribuidor en Honduras: Servigroup (+504 9435-2281). Contraste de productos: `specs/features/R13.2-inve-honduras/validation.md` (≥3 productos: Frippak Fresh, Frippak PL FEEDS, Frippak Raceway, BREED-S FRESH).
 
 Pendientes: precios públicos; firma comercial confirmada; tallas por producto donde el sitio no las da (Frippak Raceway RW+400; BREED-S FRESH sin tallas); etapas (ninguno nombra etapa; son feeds); ACV.
+
+## Cobertura R13.5
+
+Power BI contiene solo Nicovita (35 filas). Las cuatro líneas de INVE documentadas vía Servigroup no tienen fila. El directorio de Aquafauna acredita a Bio Larva como distribuidor, pero no identifica qué variantes vende. [Fuentes, alcance de SENASA y contraste por país](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).

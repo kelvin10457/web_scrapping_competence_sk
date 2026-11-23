@@ -35,3 +35,7 @@ ProAqua `/reed-mariculture/` aporta cinco filas de Reed Mariculture (R11.3): Ins
 `--pais mexico --empresa bernaqua`. El [listado de ADM/Malta Texo](https://www.acuacultura.com.mx/productos-marcas/bernaqua/) es independiente del listado ApiCamarón. De nueve fichas, ocho acreditan alimentación de camarón: Caviar Nature, MeM Camarón, Vitellus, Royal Seafood, Royal Caviar, MeM Nature, Royal Oyster y BioSpheres. Se publican 11 filas: BioSpheres tiene cuatro calibres. Los empaques alternativos no crean filas.
 
 Artemia Cysts copia el texto y el PDF de BioSpheres: no acredita su uso propio. Para MeM Nature la prueba está en el rótulo de la cubeta, verificado por huella de imagen. [Validación por producto y discrepancia PL 50/150](../../../specs/features/R13.1-bernaqua-mexico/validation.md).
+
+## Cobertura R13.5
+
+Power BI contiene 162 filas en 13 libros, incluidas 14 de Cargill/Aquaxcel y 11 de Bernaqua. La anotación histórica «Azteca es avícola» no describe el [catálogo de Nutrimentos Acuícolas Azteca](https://aztecamexico.mx/planta-de-produccion/): ofrece Iniciador, Crecimiento y Engorde Premium para camarón. Ninguna figura bajo Azteca en la salida mexicana. [Cruce con SENASICA y pendientes](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).

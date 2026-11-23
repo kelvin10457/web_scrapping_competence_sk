@@ -50,3 +50,7 @@ Verificación del surtido panameño vía fuentes públicas. Investigación: sin 
 **MateMAX (R12.2, `--pais panama --empresa farallon`).** La [ficha comercial de Sea Technology](https://seatechpanama.com/matemax/) describe un alimento **extruido semihúmedo** para **reproductores de camarón en maduración**. Las cajas de 1 y 2 kg y los baldes de 10 kg son empaques de un solo producto. No se publican porcentaje de proteína ni calibre: ambos quedan vacíos. El [registro MIDA/PGA](https://mida.gob.pa/wp-content/uploads/2026/01/Alimentos-registrados-en-PGA.pdf) acredita al titular **Farallon Aquaculture**, RA-2550-25, vigente hasta el 2030-12-09. Se publica una fila en `data/powerbi/panama/Farallon Aquaculture.xlsx`.
 
 **Excellent Camarón**, de **Avícola Grecia**, consta en el [listado nacional MIDA](https://mida.gob.pa/documentos/alimentos-registrados/) con registro RA-2447-23 (hasta 2028-04-10). No se encontró ficha técnica en esta revisión. Usar ese número para solicitar la etiqueta aprobada o un catálogo del titular con proteína, diámetro y etapa; sigue siendo evidencia de registro, no una fuente de esos valores.
+
+## Cobertura R13.5
+
+Power BI contiene cinco filas: tres AQUANASA, una AQUACAMARON 35 y una MateMAX. No son las mismas cinco entradas del registro MIDA: EXCELLENT CAMARÓN está en el registro, no en los libros. Tampoco hay libro de Zeigler; el catálogo regional de Prilabsa no demuestra disponibilidad de cada referencia en Panamá. [Cruce por producto y vigencias](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).

@@ -43,3 +43,7 @@ Búsquedas realizadas (DDG html + r.jina.ai + webfetch):
 | CEFAS — caf.com.ni/venta-local (candidata, bloqueado) | DDG jina “feed para camarón Managua Nicaragua” → caf.com.ni/venta-local | Managua |
 
 Vacío antes que inferir: los candidatos sin evidencia local quedan sin oferta publicada. Detalle: `specs/features/R13.3-nicaragua/validation.md`.
+
+## Cobertura R13.5
+
+No hay libro de Power BI para Nicaragua. Prilacentro, Servigroup y Megasupply son pistas de distribución; las fuentes citadas no identifican una dieta de venta local por nombre. El camarón entero o en cola de Sahlman es marisco para consumo, no pienso. La mención de Camarones Nica tampoco acredita alimento. [Evidencia de IPSA, canales y pendientes](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).
