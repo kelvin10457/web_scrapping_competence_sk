@@ -1,0 +1,2 @@
+# Los PDF son binarios: sin conversion de saltos de linea (un fixture de R15.2 se detectaba como texto).
+*.pdf binary
