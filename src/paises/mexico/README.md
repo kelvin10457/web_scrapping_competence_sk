@@ -43,3 +43,7 @@ Power BI contiene 162 filas en 13 libros, incluidas 14 de Cargill/Aquaxcel y 11 
 ## Yorba (R16.1)
 
 `--pais mexico --empresa yorba`. [Página de productos](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) de Yorba Alimentos Balanceados (Culiacán): Migaja Estándar/Plus y Micropellet Estándar/Plus, una fila por % de proteína (14 filas). Migaja Estándar repite «40%»: queda una fila. No publica tamaño, saco ni etapa. Diatosil (producto para el estanque) y Pulido/Cascarilla de arroz no entran. «Migaja» y «Micropellet» no están en la lista oficial de `tipo_presentacion`: los avisa `presentaciones_nuevas.csv`. [Validación](../../../specs/features/R16.1-yorba/validation.md).
+
+## Nutrimentos Acuícolas Azteca (R16.2)
+
+`--pais mexico --empresa azteca`. [Página de la planta](https://aztecamexico.mx/planta-de-produccion/) (Tlaquepaque, Jalisco): Alimento Iniciador (40 %, saco 25 kg), Crecimiento (35 %, 40 kg) y Engorde Premium (sin %, 40 kg). Solo cuenta la grilla bajo «Nuestras Versiones de Alimento»: las tarjetas del proceso usan la misma clase. Etapas con `detectar_etapas` sobre cada tarjeta. [Validación](../../../specs/features/R16.2-azteca/validation.md).

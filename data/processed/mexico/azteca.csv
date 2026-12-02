@@ -1,0 +1,4 @@
+﻿pais,empresa,nombre_producto,es_producto_de_salud,etapa_reproductores,etapa_larva,etapa_post_larva,etapa_precria,etapa_post_transferencia,etapa_engorde,etapa_skt,tamano_pellet_mm,particula_min_mm,particula_max_mm,tipo_presentacion,empaque_kg,proteina_pct,fuente_url,fecha_extraccion
+mexico,Nutrimentos Acuícolas Azteca,Alimento Iniciador,,False,True,False,True,False,False,Hatchery,,,,Micropellet,25,40,https://aztecamexico.mx/planta-de-produccion/,2026-12-02
+mexico,Nutrimentos Acuícolas Azteca,Alimento Crecimiento,,,,,,,,,,,,,40,35,https://aztecamexico.mx/planta-de-produccion/,2026-12-02
+mexico,Nutrimentos Acuícolas Azteca,Alimento Engorde Premium,,False,False,False,False,False,True,Grower,,,,,40,,https://aztecamexico.mx/planta-de-produccion/,2026-12-02
