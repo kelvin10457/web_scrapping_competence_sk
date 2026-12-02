@@ -36,3 +36,7 @@ Agrizon `products.json` trae hatchery que hoy no se extrae: Prilabsa Biomasa de 
 - **Prilabsa**: además del PDF, la fila Biomasa de Artemia Congelada (Agrizon).
 - **Agripac**: la proteína vacía de los Bernaqua se completa con el body de Agrizon (regla `completado:agrizon` en `_conflictos.csv`).
 - Lógica en `agrizon_hatchery.py`: un solo pedido por corrida; si Agrizon falla, se sigue sin esos datos y se avisa.
+
+## Epicore (R17.5, 2026-12-02)
+
+`--pais ecuador --empresa epicore`. Epicore Ecuador S.A. (Km 11 Vía a la Costa, Guayaquil) figura en la [portada](https://www.epicorebionetworks.com/), que enlaza las fichas PDF en español con registro sanitario ecuatoriano. Se usan solo las de alimento: Epifeed AR1, Epifeed LHF (LHF1/LHF2), Epicap O, Epibal O y Epi-Algae. Probióticos y enzimas (EPICIN, EPIZYM, EPILITE) quedan fuera. Hay una fila por variante o tamaño, 12 en total. La proteína es el mínimo garantizado; si la tabla de composición da otro valor, el conflicto va a `_conflictos.csv`. Los PDF tienen una marca de agua rotada, así que se lee solo el texto horizontal. LiquaLife, INVE y Reed ARPods siguen sin ficha local. [Validación](../../../specs/features/R17.5-hatchery/validation.md).

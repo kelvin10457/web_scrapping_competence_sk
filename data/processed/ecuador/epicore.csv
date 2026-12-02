@@ -1,0 +1,13 @@
+﻿pais,empresa,nombre_producto,es_producto_de_salud,etapa_reproductores,etapa_larva,etapa_post_larva,etapa_precria,etapa_post_transferencia,etapa_engorde,etapa_skt,tamano_pellet_mm,particula_min_mm,particula_max_mm,tipo_presentacion,empaque_kg,proteina_pct,fuente_url,fecha_extraccion
+ecuador,Epicore,Epifeed LHF1,,False,True,False,False,False,False,Hatchery,0.03,0.03,0.03,Líquido,1.0,11,https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-LHF.pdf,2026-12-02
+ecuador,Epicore,Epifeed LHF2,,False,True,False,False,False,False,Hatchery,0.085,0.085,0.085,Líquido,1.0,11,https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-LHF.pdf,2026-12-02
+ecuador,Epicore,Epifeed AR1,,False,True,False,False,False,False,Hatchery,0.05-0.125,0.05,0.125,Líquido,1.0,10,https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-AR1.pdf,2026-12-02
+ecuador,Epicore,Epicap O 5-50 µm,,False,True,False,False,False,False,Hatchery,0.005-0.05,0.005,0.05,Microencapsulado,,57,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPICAP-O.pdf,2026-12-02
+ecuador,Epicore,Epicap O 50-100 µm,,False,True,False,False,False,False,Hatchery,0.05-0.1,0.05,0.1,Microencapsulado,,57,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPICAP-O.pdf,2026-12-02
+ecuador,Epicore,Epicap O 100-200 µm,,False,True,False,False,False,False,Hatchery,0.1-0.2,0.1,0.2,Microencapsulado,,57,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPICAP-O.pdf,2026-12-02
+ecuador,Epicore,Epicap O 200-300 µm,,False,True,False,False,False,False,Hatchery,0.2-0.3,0.2,0.3,Microencapsulado,,57,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPICAP-O.pdf,2026-12-02
+ecuador,Epicore,Epibal O 300,,False,False,True,False,False,False,Nursery,0.3,0.3,0.3,Microextruido,20.0,56,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPIBAL-O.pdf,2026-12-02
+ecuador,Epicore,Epibal O 500,,False,False,True,False,False,False,Nursery,0.5,0.5,0.5,Microextruido,20.0,56,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPIBAL-O.pdf,2026-12-02
+ecuador,Epicore,Epibal O 700,,False,False,True,False,False,False,Nursery,0.7,0.7,0.7,Microextruido,20.0,56,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPIBAL-O.pdf,2026-12-02
+ecuador,Epicore,Epibal O 1000,,False,False,True,False,False,False,Nursery,1,1,1,Microextruido,20.0,56,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPIBAL-O.pdf,2026-12-02
+ecuador,Epicore,Epi-Algae,,,,,,,,,,,,Líquido,,3,https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPI-ALGAE.pdf,2026-12-02

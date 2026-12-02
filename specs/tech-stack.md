@@ -69,6 +69,7 @@ Incluye las filas cargadas a mano (`competencia_human.xlsx`) para ese país y em
 - México R16: Yorba no publica etapas (quedan vacías); Azteca usa `detectar_etapas` sobre cada tarjeta de producto; Megasupply (catálogo de Acuaequipos) usa el texto completo de cada ficha para todas sus filas, como Prilabsa; AlgaMar usa solo el USO RECOMENDADO de la tabla («de 3 a 8 gramos» no nombra etapa). Megasupply asigna las páginas del PDF por su texto, no por número. AlgaMar lee la página con `r.jina.ai` y la ficha desde `<id>.filesusr.com` (403 en el dominio propio) y falla si la página deja de enlazar esa ficha.
 - **Enlaces permanentes de WordPress rotos (R17.1, ARY):** si `/<slug>/` da 404 pero la portada es WordPress, se pide `/?pagename=<slug>` (consulta nativa, no pasa por el `.htaccess`). Una ficha enlazada desde una pestaña se usa solo si su nombre coincide con la pestaña.
 - **Fichas en PNG transparente (R17.2, ARECA):** antes de Tesseract se compone la imagen sobre fondo blanco (`--psm 6`); si no, el OCR solo ve el encabezado. Las fichas se emparejan por orden con los títulos y se exige igual cantidad.
+- **PDF con marca de agua rotada (R17.5, Epicore):** se extrae con `pymupdf` y se descartan las líneas con `dir` no horizontal. Proteína: mínimo garantizado frente a la tabla de composición, con `resolver_campo` (gana `garantizado`).
 
 ### Regla de `etapa_skt`: una columna, criterio propio de Skretting
 
