@@ -32,4 +32,4 @@ Búsquedas realizadas (DDG html, webfetch y curl, 2026-11-20):
 Sin filas publicadas (investigación). CSV/Excel modificados: 0.
 
 ## Resultado
-`pytest -q`: 393 pasan · commit: TBD (hash del commit cerrado — R13.4)
+`pytest -q`: 393 pasan · commit: f17549d2fb2fc0565d60b5f5f61206167669aceb

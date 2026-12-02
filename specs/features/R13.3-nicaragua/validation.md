@@ -56,4 +56,4 @@ Búsquedas realizadas (DDG html + r.jina.ai + webfetch, 2026-11-20):
 Sin filas publicadas (investigación). CSV/Excel modificados: 0.
 
 ## Resultado
-`pytest -q`: 390 pasan · commit: d5b506c (tip — git log -1).
+`pytest -q`: 390 pasan · commit: 6b0790e (tip — ver `git log -1`).

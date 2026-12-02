@@ -46,3 +46,6 @@ data/raw/
 data/competencia_human.xlsx
 data/*.db
 data/manual/
+
+# Verificación única de la carga de Ecuador (no se versiona)
+contexto_para_verificar/
