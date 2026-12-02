@@ -1,0 +1,116 @@
+{
+ "extensivo": [
+  "engorda-nutrimar",
+  []
+ ],
+ "intensivo": [
+  "engorda-nutrimar",
+  []
+ ],
+ "semi-intensivo": [
+  "engorda-nutrimar",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_9a4b3beb428a463e8b48f68da86f6751.pdf"
+  ]
+ ],
+ "copia-de-larva-z-plus": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/9bbeda_a216f610c1cd4dc2802df2c7d07dd8c3.pdf"
+  ]
+ ],
+ "ez-artemia": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_8af281b8ee4248c3919568437c950416.pdf"
+  ]
+ ],
+ "ez-artemia-ultra": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_01bd2d9c1699426faaa1db8775b8f35f.pdf"
+  ]
+ ],
+ "ez-larva": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_070d9c272fea4948ba80d3e423be2703.pdf"
+  ]
+ ],
+ "larva-z-plus": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_746d1337fb7a470cb465944bf49da900.pdf"
+  ]
+ ],
+ "z-pro": [
+  "larvario-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_b2fd2ac5085f4182a6d29a75f298157c.pdf"
+  ]
+ ],
+ "broodstock": [
+  "maduraci\u00f3n-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_fb466275466c4261936b8774acbafdf5.pdf"
+  ]
+ ],
+ "ez-mate": [
+  "maduraci\u00f3n-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_af162e876d0e4c8aa6167a6d9d9ace8e.pdf"
+  ]
+ ],
+ "maduraci%C3%B3n-zeigler": [
+  "maduraci\u00f3n-zeigler",
+  []
+ ],
+ "maturation": [
+  "maduraci\u00f3n-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_2cd97dfc04214b61b87cd6d2cc528b6c.pdf"
+  ]
+ ],
+ "redi-mate": [
+  "maduraci\u00f3n-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_2b39e6a1bbee4cc99184e7885a16b07d.pdf"
+  ]
+ ],
+ "birne-shrimp-flake": [
+  "maternidad-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_4af4c61d66ff47d7aabc2fc0ef5c6cb8.pdf"
+  ]
+ ],
+ "larva-shrimp-flake": [
+  "maternidad-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_ade7cd08afa6467cbdbe2065970d094c.pdf"
+  ]
+ ],
+ "pl-raceway-40-9": [
+  "maternidad-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_20c38972191f48b6b3a4763452ce7a7c.pdf"
+  ]
+ ],
+ "pl-raceway-plus": [
+  "maternidad-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_2ed28503ccc24016acbf9b5d17169be3.pdf"
+  ]
+ ],
+ "remediate": [
+  "probioticos-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_c46b402b1e0e4ee4837aadad8f5f0e9b.pdf"
+  ]
+ ],
+ "rescue": [
+  "probioticos-zeigler",
+  [
+   "https://www.nutrimar.mx/_files/ugd/5003b5_3bc60af7360544c685e6232129e45af9.pdf"
+  ]
+ ]
+}

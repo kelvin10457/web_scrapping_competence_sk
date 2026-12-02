@@ -17,7 +17,7 @@ import schema
 from paises.ecuador import FUENTES
 
 ROOT = Path(__file__).resolve().parents[1]
-PASANTE = ROOT / "contexto_para_verificar/pasante/BI202data_comparativa_por_SKU_y_competidores.xlsx"
+PASANTE = ROOT / "data/fuentes/ecuador/BI202data_comparativa_por_SKU_y_competidores.xlsx"
 CIERRE = ROOT / "data/cierres/ecuador"
 AUDITORIA = ROOT / "data/cierres/evidencia_ecuador"
 MARCAS = {"BIOMAR": "BioMar", "HAID": "HAID", "AGRIPAC": "Agripac", "NICOVITA": "Nicovita",

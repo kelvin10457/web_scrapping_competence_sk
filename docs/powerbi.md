@@ -11,7 +11,7 @@ Los libros del **catálogo comercial de Ecuador** (`data/cierres/ecuador/`) tien
 
 **Trazabilidad y reconstrucción.** `data/cierres/evidencia_ecuador/origenes.csv` indica por libro y fila de Excel qué CSV y URL, o qué fila del pasante, respalda el dato. Para reconstruir tras actualizar los CSV, usar `.venv/bin/python src/ecuador_comercial.py --pasante <ruta-al-excel-original>`. La carpeta regional regenerable incluye otras cargas manuales y no sustituye a este cierre.
 
-No apuntar la consulta a toda `data/` ni a `contexto_para_verificar/`: contienen otras versiones, libros maestros o copias de trabajo. El filtro `--pais` del pipeline actual limita el scraping pero no la publicación: `build_master()` vuelve a llamar a `powerbi.escribir_todo()`, que recorre todos los países y elimina libros obsoletos dentro de `data/powerbi/`. Por eso el cierre definitivo **no** debe colocarse allí.
+No apuntar la consulta a toda `data/`: contiene otras versiones, libros maestros o copias de trabajo. El filtro `--pais` del pipeline actual limita el scraping pero no la publicación: `build_master()` vuelve a llamar a `powerbi.escribir_todo()`, que recorre todos los países y elimina libros obsoletos dentro de `data/powerbi/`. Por eso el cierre definitivo **no** debe colocarse allí.
 
 ## 2. Graficar por etapa (despivotar las `etapa_*`)
 

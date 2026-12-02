@@ -38,14 +38,9 @@ data/master_prototipo.xlsx
 data/bloqueos.md
 data/bloqueos/
 
-# Cache de descargas (24 h HTML, PDFs, fichas). Los PDF que ya estaban
-# versionados se quedan porque los tests los usan como fixture real.
-data/raw/
+# La cache de descargas (data/raw/) y la carga manual (competencia_human.xlsx)
+# se versionan (decisión 2026-12-02) para continuar desde otra máquina.
 
-# Datos de cada usuario: carga manual y paginas guardadas desde el navegador
-data/competencia_human.xlsx
+# Datos de cada usuario: paginas guardadas desde el navegador
 data/*.db
 data/manual/
-
-# Verificación única de la carga de Ecuador (no se versiona)
-contexto_para_verificar/
