@@ -1,11 +1,11 @@
 # Ecuador
 
-Fuentes (`__init__.FUENTES`): nicovita, haid, aquaxcel, biomar, agripac. Salida: `data/processed/ecuador/`.
+Fuentes (`__init__.FUENTES`): nicovita, haid, aquaxcel, biomar, agripac, prilabsa y megasupply. Salida web: `data/processed/ecuador/`. La [carga comercial](../../../docs/powerbi.md) incorpora también al pasante.
 
 | Empresa | Módulo | Fuente | Notas |
 |---|---|---|---|
 | Nicovita | `nicovita.py` → `_compartido` | nicovita.com `?pais=ecuador` + fichas PDF | 57 filas. Activa de nuevo desde 2026-10-29 (pausas aleatorias de `netutil`, ~3 min) |
-| HAID | `haid.py`, `haid_scraper/parser` | haid.com.ec + fichas PDF (3 son imagen → OCR con Tesseract) | Sitio rediseñado (Next.js): enlaces `/media/...` relativos; `og:title` trae sufijo " - Haid Ecuador" |
+| HAID | `haid.py`, `haid_scraper/parser` | [Catálogo](https://www.haid.com.ec/productos), tablas HTML y fichas PDF (3 con OCR) | 6 líneas, 22 combinaciones de talla y proteína: 16 de ficha y 6 adicionales en las tablas de sugerencia de uso. No extender el empaque o la tecnología del PDF a otro grado. |
 | Aquaxcel (Cargill) | `aquaxcel.py` → `_compartido` | aquaxcel.com/productos/ecuador | 37 filas |
 | BioMar | `biomar.py`, `agrizon_scraper/parser` | Distribuidor Agrizon (Shopify `products.json`) | `biomar_scraper/parser.py` (biomar.com) quedan **sin usar** a propósito. Agrizon da 429: hay reintento con pausa |
 | Agripac | `agripac.py`, `agripac_scraper/parser` | agripac.com.ec | 38 filas |

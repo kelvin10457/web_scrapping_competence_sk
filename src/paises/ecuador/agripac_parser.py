@@ -79,6 +79,9 @@ def _tamano_mm(title: str, subtipo: str) -> str | None:
     Premium base) queda en None: esa ficha realmente no publica un tamano
     puntual, no hay que inventarlo."""
     text = subtipo or title
+    micras = re.search(r"(\d+)\s*[-–]\s*(\d+)\s*micras\b", text, re.I)
+    if micras:
+        return "-".join(f"{int(n) / 1000:g}" for n in micras.groups())
     m = _MM_RE.search(text)
     return m.group(1).replace(",", ".") if m else None
 
@@ -110,6 +113,13 @@ def parse_product(url: str, html: str, es_larvicultura: bool = False) -> dict:
 
     record["proteina_pct"] = schema.normalize_proteina(_proteina_pct(title, ingredientes))
     record["tamano_pellet_mm"] = _tamano_mm(title, subtipo)
+    # Royal Seafood 5-50: el tab «Subtipo 50-50 micras» discrepa del
+    # intervalo del título. No presentar 0.05-0.05 como dato confirmado.
+    rango_titulo = re.search(r"(\d+)\s*[-–]\s*(\d+)\s*$", title)
+    if rango_titulo and re.search(r"\bmicras\b", subtipo, re.I):
+        del_titulo = "-".join(f"{int(n) / 1000:g}" for n in rango_titulo.groups())
+        schema.resolver_y_registrar(record, "tamano_pellet_mm",
+                                    [(record["tamano_pellet_mm"], "subtipo"), (del_titulo, "titulo")], [])
     # Solo la pestana "Tipo" (campo dedicado) decide tipo_presentacion -- la
     # "Descripcion" es texto de marketing que en al menos 2 productos
     # (Premium Micropellet Agua Dulce) dice "pelletizado" mientras que su
@@ -133,7 +143,9 @@ def parse_product(url: str, html: str, es_larvicultura: bool = False) -> dict:
     # las dos); sin termino, la banda de tamano de pellet, como en Agrizon.
     # Los Feedpac nunca nombran etapa ("adultos y juveniles" no es termino).
     etapas = schema.detectar_etapas(etapa_text)
-    if not etapas:
+    # La banda de pellet de engorde no describe el estadio de consumo
+    # de microdietas (p. ej. partículas de 30–70 µm en un líquido).
+    if not etapas and not es_larvicultura:
         por_tamano = schema.etapa_from_tamano(record["tamano_pellet_mm"], record["tipo_presentacion"])
         etapas = {por_tamano} if por_tamano else set()
     record.update(schema.columnas_etapa(etapas))

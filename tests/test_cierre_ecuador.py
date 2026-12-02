@@ -1,4 +1,4 @@
-"""R12.1: el cierre que consume Power BI es independiente del exportador."""
+"""El cierre comercial sin RSU es independiente del exportador regional."""
 from hashlib import sha256
 from pathlib import Path
 from shutil import copytree
@@ -10,9 +10,8 @@ import powerbi
 
 ROOT = Path(__file__).resolve().parents[1]
 CIERRE = ROOT / "data/cierres/ecuador"
-MANIFIESTO = ROOT / "specs/features/R12.1-cierre-ecuador/ecuador.sha256"
-FILAS = {"Agripac": 95, "BioMar": 133, "Cargill": 99, "HAID": 88,
-         "Nicovita": 104, "Skretting": 147}
+FILAS = {"Agripac": 58, "BioMar": 25, "Cargill": 45, "HAID": 26, "Higashimaru": 5,
+         "Mackay Marine": 12, "Megasupply": 2, "Naltech Aquatech": 9, "Nicovita": 72, "Zeigler": 28}
 
 
 def huellas(carpeta):
@@ -20,12 +19,10 @@ def huellas(carpeta):
 
 
 def test_cierre_aprobado_conserva_identidad_y_contrato():
-    esperado = {}
-    for linea in MANIFIESTO.read_text().splitlines():
-        digest, nombre = linea.split()
-        esperado[nombre] = digest
-    assert set(esperado) == {f"{marca}.xlsx" for marca in FILAS}
-    assert huellas(CIERRE) == esperado
+    assert {f.name for f in CIERRE.iterdir()} == {f"{marca}.xlsx" for marca in FILAS}
+    origenes = pd.read_csv(CIERRE.parent / "evidencia_ecuador/origenes.csv")
+    assert origenes.origen.str.match(r"^(pasante:reporte_viejo!\d+$|web:\w+\.csv:\d+ https?://)").all()
+    esperado = set()
     for marca, total in FILAS.items():
         wb = load_workbook(CIERRE / f"{marca}.xlsx", read_only=True)
         try:
@@ -34,8 +31,10 @@ def test_cierre_aprobado_conserva_identidad_y_contrato():
             datos = list(filas)
             assert len(datos) == total
             assert all(fila[:2] == ("ecuador", marca) for fila in datos)
+            esperado.update((f"{marca}.xlsx", n, fila[2]) for n, fila in enumerate(datos, 2))
         finally:
             wb.close()
+    assert esperado == set(origenes.iloc[:, :3].itertuples(index=False, name=None))
 
 
 def test_publicar_y_limpiar_otros_paises_respeta_el_cierre(tmp_path):

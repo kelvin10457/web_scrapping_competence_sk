@@ -14,6 +14,7 @@ import fitz  # pymupdf
 import pdfplumber
 import pytesseract
 import requests
+from bs4 import BeautifulSoup
 
 import netutil
 import ocr
@@ -81,6 +82,13 @@ def discover_product_slugs(session: requests.Session | None = None) -> list[str]
     se llama "ficha", asi que no matchea)."""
     s = session or requests.Session()
     html = fetch(LIST_URL, session=s)
+    # Las tarjetas del catálogo actual enlazan explícitamente la página del
+    # producto. Sirve también si una línea publica su tabla sólo en HTML.
+    tarjetas = {a["href"].strip("/") for a in BeautifulSoup(html, "html.parser").select("main a[href]")
+                if a.get_text(" ", strip=True).casefold() == "más detalles"
+                and re.fullmatch(r"/[a-z0-9-]+/?", a["href"])}
+    if tarjetas:
+        return sorted(tarjetas)
     candidates = sorted(set(_PRODUCT_LINK_RE.findall(html)))
     slugs = []
     for slug in candidates:

@@ -12,6 +12,7 @@ import datetime
 import re
 import sys
 from pathlib import Path
+from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import schema  # noqa: E402
@@ -124,14 +125,21 @@ def _extract_recomendaciones(text: str) -> str:
     return " ".join(m.group(1).split()) if m else ""
 
 
+def _tabla_uso(soup, slug):
+    """Parejas calibre–proteína de la línea, no pesos del camarón ni tarjetas vecinas."""
+    titulo = soup.find(["h2", "h3"], string=re.compile(r"^\s*Tabla de sugerencia de uso\s*$", re.I))
+    section = titulo.find_parent("section") if titulo else None
+    if section:
+        patron = re.compile(re.escape(slug.replace("-", " ")) +
+                            r"\s+(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)\s*%", re.I)
+        for texto in section.stripped_strings:
+            if m := patron.fullmatch(texto):
+                yield float(m[1].replace(",", ".")), schema.normalize_proteina(m[2])
+
+
 def parse_product(url: str, html: str, pdf_bytes: bytes | None) -> list[dict]:
-    """Devuelve una fila por tamano de pellet listado (mismo grano que
-    Nicovita/Aquaxcel) en vez de una sola fila con los tamanos en una lista.
-    A diferencia de Nicovita, aqui no hay ambiguedad que resolver: cada
-    ficha HAID publica un unico % de proteina para TODOS sus calibres (son
-    la misma formula en distintas moliendas, confirmado contra las 6 fichas
-    reales -- ver docs/historico/MEMORY.md) asi que proteina_pct se repite igual en cada
-    fila explotada."""
+    """Una fila por calibre y grado. Cada ficha PDF describe una fórmula;
+    la tabla comercial de la página puede enumerar otros grados o calibres."""
     record = schema.empty_record("HAID")
     record["fuente_url"] = url
     record["fecha_extraccion"] = datetime.date.today().isoformat()
@@ -154,6 +162,13 @@ def parse_product(url: str, html: str, pdf_bytes: bytes | None) -> list[dict]:
     record["tamano_pellet_mm"] = pellet_from_pdf or pellet_from_html
 
     record["tipo_presentacion"] = schema.detect_tecnologia(pdf_text)
+    # La página de Starter Pro precisa «Alimento micro extruido» para el
+    # mismo producto que la ficha describe genéricamente como extruido.
+    soup = BeautifulSoup(html, "html.parser")
+    encabezado = soup.select_one("main h1")
+    intro = encabezado.find_next_sibling() if encabezado else None
+    if intro and re.match(r"Alimento micro\s?extruido\b", intro.get_text(" ", strip=True), re.I):
+        record["tipo_presentacion"] = "Microextruido"
     record["empaque_kg"] = _extract_empaque_kg(pdf_text)
     empaque_por_tamano = _extract_empaque_pairs(pdf_text)
 
@@ -170,9 +185,6 @@ def parse_product(url: str, html: str, pdf_bytes: bytes | None) -> list[dict]:
     record["_etapas_detectadas"] = True
 
     tamanos = [t for t in (record["tamano_pellet_mm"] or "").split(",") if t]
-    if not tamanos:
-        return [record]
-
     records = []
     for tamano in tamanos:
         row = dict(record)
@@ -180,4 +192,16 @@ def parse_product(url: str, html: str, pdf_bytes: bytes | None) -> list[dict]:
         if empaque_por_tamano:
             row["empaque_kg"] = empaque_por_tamano.get(float(tamano), record["empaque_kg"])
         records.append(row)
-    return records
+    vistos = {(float(r["tamano_pellet_mm"]), r["proteina_pct"]) for r in records}
+    for tamano, proteina in _tabla_uso(soup, slug):
+        if proteina is None or (tamano, proteina) in vistos:
+            continue
+        vistos.add((tamano, proteina))
+        # La tabla nombra el SKU, pero no publica tecnología, saco ni análisis
+        # de esta variante. No copiar los de la fórmula descrita en el PDF.
+        row = schema.empty_record("HAID")
+        for campo in ("nombre_producto", "fuente_url", "fecha_extraccion"):
+            row[campo] = record[campo]
+        row.update(tamano_pellet_mm=str(tamano), proteina_pct=proteina, _etapas_detectadas=True)
+        records.append(row)
+    return records or [record]

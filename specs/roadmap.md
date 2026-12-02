@@ -122,3 +122,7 @@ Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de ma
 - [x] **R13.3** Dirigido a Nicaragua: anunciado Prilacentro S.A. (Zeigler, Managua) y Acuapesca (candidata sin evidencia local, Perú); Servigroup S.A. (RUC J0310000354588, listado bajo Nicaragua); Megasupply (Chinandega, FB); oferta local confirmada: Sahlman Seafoods of Nicaragua S.A. (Camarón Entero de Cultivo, Camarón Cola) y Camarones Nica (Managua). Candidatas sin evidencia local: INPESCA, CAMANICA, CEFAS. [Detalle](features/R13.3-nicaragua/validation.md).
 - [x] **R13.4** [Panamá](features/R13.4-panama/): surtido Zeigler vía Prilabsa Panamá acreditado (oficina de Prilabsa en Panamark Free Zone + fichas DDG de productos Prilabsa Al022/Al007 + LinkedIn Zeigler); registro MIDA RA-2447-23 de Excelente Camarón de Avícola Grecia vigente hasta 2028-04-10; ficha/oferta comercial sin evidencia → candidato documentado.
 - [ ] **R13.5** [Cobertura de los cuatro mercados](features/R13.5-cubrimiento-mercados/validation.md): registros y catálogos contrastados con Power BI. El catálogo mexicano de Azteca identifica tres líneas no representadas. Faltan dos rondas de fuentes distintas sin empresas ni líneas nuevas.
+
+## R14 — Ecuador: revisión prioritaria solicitada el 2026-12-01
+
+- [x] **R14.1** [Carga comercial sin RSU](features/R14.1-ecuador-comercial/validation.md): 282 filas, 10 marcas, solo pasante y scraping. Siete fuentes revisadas; HAID pasa de 16 a 22 filas web. Reemplaza la carga de R12.1 en la misma carpeta de Power BI.

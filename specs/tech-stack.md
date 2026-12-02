@@ -25,7 +25,7 @@ Una fila por **SKU** (un tamaño de pellet concreto) cuando la fuente lo publica
 
 ### Excel para Power BI: `data/powerbi/<pais>/<empresa>.xlsx`
 
-Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16 y su fuente publicada es el cierre verificado en `data/cierres/ecuador/` (decisión 2026-11-19). `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. Los seis libros definitivos y sus huellas quedan versionados; ni la publicación ni la limpieza de salidas deben alcanzarlos.
+Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuador_comercial.py` reconstruye `data/cierres/ecuador/` desde los CSV de fuentes individuales y `reporte_viejo` del pasante (decisión 2026-12-01). El RSU, los maestros y la carga manual no son entradas. `data/cierres/evidencia_ecuador/origenes.csv` relaciona cada fila con sus fuentes. `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. La publicación ordinaria no toca los libros del cierre.
 
 | Columna | Tipo | Valores |
 |---|---|---|

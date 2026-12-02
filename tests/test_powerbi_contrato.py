@@ -56,6 +56,6 @@ def test_anexo_regional_por_nombre_con_el_cierre_real():
     regional = pd.concat([cierre, otros], ignore_index=True)
     assert list(regional) == powerbi.POWERBI_COLUMNS + ["fuente_url"]
     ec = regional.pais == "ecuador"
-    assert ec.sum() == 666
+    assert ec.sum() == len(cierre) == 282
     assert regional.loc[ec, "fuente_url"].isna().all()
     pd.testing.assert_frame_equal(regional.loc[~ec].reset_index(drop=True), otros)

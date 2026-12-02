@@ -16,13 +16,13 @@ El proyecto genera **un Excel por país y empresa** (`data/powerbi/<pais>/<empre
 
 | Territorio | Países | Cómo se obtienen los datos |
 |---|---|---|
-| Ecuador | ecuador | Cierre definitivo de Power BI: seis Excel verificados con el RSU, la web y el pasante en `data/cierres/ecuador/` |
+| Ecuador | ecuador | Carga comercial en `data/cierres/ecuador/`: solo scraping propio y pasante; el RSU no acredita comercialización ni aporta atributos |
 | México | mexico | Sitios web + registro oficial SENASICA. Se trabaja como territorio separado |
 | Centroamérica | honduras, nicaragua, panama | Nicovita (Honduras), registros oficiales de cada país y carga manual |
 
 `pais` es el país donde **se vende** el producto, no donde se fabrica.
 
-**Fuera de alcance:** scrapear Skretting (es la empresa del usuario), fuentes de pago (ImportGenius, Volza, etc.) y atributos de marketing. El cierre de Ecuador sí incluye la referencia propia Skretting para comparar; no se regenera con el scraper.
+**Fuera de alcance:** scrapear Skretting (es la empresa del usuario), fuentes de pago (ImportGenius, Volza, etc.) y atributos de marketing. Skretting no aparece en las dos fuentes comerciales ecuatorianas disponibles.
 
 ## Principios innegociables
 

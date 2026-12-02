@@ -1,13 +1,15 @@
 # Power BI: cómo unir los Excel de competencia
 
-Los seis libros de **Ecuador definitivo** (`data/cierres/ecuador/`) tienen 16 columnas. Los de **Honduras, México, Nicaragua y Panamá** (`data/powerbi/<pais>/`) tienen las mismas 16 más `fuente_url`, de tipo texto. Una celda vacía indica que la fila no trae enlace.
+Los libros del **catálogo comercial de Ecuador** (`data/cierres/ecuador/`) tienen 16 columnas. La carga del 1 de diciembre reemplaza a la de 666 filas: usa únicamente nuestro scraping y la hoja `reporte_viejo` del pasante. Los de **Honduras, México, Nicaragua y Panamá** (`data/powerbi/<pais>/`) tienen las mismas 16 más `fuente_url`, de tipo texto.
 
 ## 1. Cargar Ecuador o combinar países
 
-1. **Sólo Ecuador:** en Power BI Desktop, **Obtener datos → Carpeta → `data/cierres/ecuador/` → Combinar**, seleccionar la hoja `datos`. El control de carga es **6 libros, 666 filas**: Agripac 95, BioMar 133, Cargill 99, HAID 88, Nicovita 104 y Skretting 147.
+1. **Sólo Ecuador:** en Power BI Desktop, **Obtener datos → Carpeta → `data/cierres/ecuador/` → Combinar**, seleccionar la hoja `datos`. Si ya usabas esta carpeta, pulsa **Actualizar**. Si el paso «Archivo de ejemplo» apunta a `Skretting.xlsx`, selecciona `HAID.xlsx` en su lugar. El control de carga es **10 libros, 282 filas**.
 2. **Informe regional:** crear otra consulta de carpeta sobre `data/powerbi/`. Elegir **Transformar datos** y, **antes de combinar los archivos**, filtrar `Folder Path` (Ruta de carpeta) para excluir la subcarpeta `ecuador` y filtrar la extensión `.xlsx`. Combinar usando `datos` de un libro actualizable como muestra. Si se reutiliza una consulta antigua, comprobar que el paso de expansión incluya `fuente_url` y asignarle tipo **Texto**. Dejar en ambas consultas sólo las columnas de la hoja (quitar `Source.Name` si el asistente lo agregó).
 3. Nombrar las consultas `Ecuador` y `Actualizables`. En Power Query, **Inicio → Anexar consultas como nuevas** equivale a esta expresión M: `Table.Combine({Ecuador, Actualizables})`. [Table.Combine](https://learn.microsoft.com/es-es/powerquery-m/table-combine) alinea por **nombre** y rellena las columnas ausentes con `null` en la tabla resultante.
-4. **Control:** la tabla anexada tiene 17 columnas y tantas filas como la suma de las dos consultas. Al filtrar `pais = ecuador` deben quedar **666 filas**, todas con `fuente_url = null`. Al filtrar otro país, cada enlace o vacío debe coincidir con su fila en `Actualizables`. No hace falta editar ningún libro del cierre.
+4. **Control:** la tabla anexada tiene 17 columnas y tantas filas como la suma de las dos consultas. Al filtrar `pais = ecuador` deben quedar **282 filas**, todas con `fuente_url = null`. Al filtrar otro país, cada enlace o vacío debe coincidir con su fila en `Actualizables`.
+
+**Trazabilidad y reconstrucción.** `data/cierres/evidencia_ecuador/origenes.csv` indica por libro y fila de Excel qué CSV y URL, o qué fila del pasante, respalda el dato. Para reconstruir tras actualizar los CSV, usar `.venv/bin/python src/ecuador_comercial.py --pasante <ruta-al-excel-original>`. La carpeta regional regenerable incluye otras cargas manuales y no sustituye a este cierre.
 
 No apuntar la consulta a toda `data/` ni a `contexto_para_verificar/`: contienen otras versiones, libros maestros o copias de trabajo. El filtro `--pais` del pipeline actual limita el scraping pero no la publicación: `build_master()` vuelve a llamar a `powerbi.escribir_todo()`, que recorre todos los países y elimina libros obsoletos dentro de `data/powerbi/`. Por eso el cierre definitivo **no** debe colocarse allí.
 
