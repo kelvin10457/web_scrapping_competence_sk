@@ -38,8 +38,10 @@ data/master_prototipo.xlsx
 data/bloqueos.md
 data/bloqueos/
 
-# La cache de descargas (data/raw/) y la carga manual (competencia_human.xlsx)
-# se versionan (decisión 2026-12-02) para continuar desde otra máquina.
+# Cache de descargas (24 h HTML, PDFs, fichas): el pipeline la vuelve a bajar.
+# Los PDF que ya estaban versionados se quedan porque los tests los usan como
+# fixture real. competencia_human.xlsx sí se versiona (decisión 2026-12-02).
+data/raw/
 
 # Datos de cada usuario: paginas guardadas desde el navegador
 data/*.db
