@@ -137,7 +137,7 @@ Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de ma
 Cada fase: fixture real, un test por REQ y 3 o más productos contrastados con la fuente. `empresa` = fabricante.
 
 - [x] **R16.0** Cierre de R13.5 como descartada y alta de R16 (decisión del usuario 2026-12-02). Sin código.
-- [ ] **R16.1 — Yorba** (Sinaloa/Nayarit): [catálogo HTML](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) → Migaja Estándar/Plus, Micropellet Estándar/Plus; los porcentajes son variantes. Diatosil queda fuera (producto para el estanque).
+- [x] **R16.1 — Yorba** [validación](features/R16.1-yorba/validation.md) (Sinaloa/Nayarit): 14 filas (4 productos × % de proteína). [catálogo HTML](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) → Migaja Estándar/Plus, Micropellet Estándar/Plus; los porcentajes son variantes. Diatosil queda fuera (producto para el estanque).
 - [ ] **R16.2 — Nutrimentos Acuícolas Azteca** (Jalisco): [página de la planta](https://aztecamexico.mx/planta-de-produccion/) → Iniciador (40 %, saco 25 kg), Crecimiento (35 %, saco 40 kg), Engorde Premium (saco 40 kg).
 - [ ] **R16.3 — Mega-Supply vía Acuaequipos** (Cd. Obregón): [catálogo PDF 2024](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf), pp. 18–24 → MegaSphe, MegaFlake, Mega Turem, MegaLikuid A/B/C. `empresa` = Mega-Supply; Acuaequipos solo en `fuente_url`.
 - [ ] **R16.4 — Kelproducts/AlgaMar** (Ensenada): Algamaron (25–35 % de proteína), según el folleto de la [página acuícola](https://kelproducts-eng.com/aquacultural).

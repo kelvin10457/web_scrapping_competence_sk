@@ -39,3 +39,7 @@ Artemia Cysts copia el texto y el PDF de BioSpheres: no acredita su uso propio. 
 ## Cobertura R13.5
 
 Power BI contiene 162 filas en 13 libros, incluidas 14 de Cargill/Aquaxcel y 11 de Bernaqua. La anotación histórica «Azteca es avícola» no describe el [catálogo de Nutrimentos Acuícolas Azteca](https://aztecamexico.mx/planta-de-produccion/): ofrece Iniciador, Crecimiento y Engorde Premium para camarón. Ninguna figura bajo Azteca en la salida mexicana. [Cruce con SENASICA y pendientes](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).
+
+## Yorba (R16.1)
+
+`--pais mexico --empresa yorba`. [Página de productos](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) de Yorba Alimentos Balanceados (Culiacán): Migaja Estándar/Plus y Micropellet Estándar/Plus, una fila por % de proteína (14 filas). Migaja Estándar repite «40%»: queda una fila. No publica tamaño, saco ni etapa. Diatosil (producto para el estanque) y Pulido/Cascarilla de arroz no entran. «Migaja» y «Micropellet» no están en la lista oficial de `tipo_presentacion`: los avisa `presentaciones_nuevas.csv`. [Validación](../../../specs/features/R16.1-yorba/validation.md).
