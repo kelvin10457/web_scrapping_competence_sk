@@ -1,0 +1,12 @@
+﻿pais,empresa,nombre_producto,es_producto_de_salud,etapa_reproductores,etapa_larva,etapa_post_larva,etapa_precria,etapa_post_transferencia,etapa_engorde,etapa_skt,tamano_pellet_mm,particula_min_mm,particula_max_mm,tipo_presentacion,empaque_kg,proteina_pct,fuente_url,fecha_extraccion
+mexico,ARY Agroindustrial,Camarón 40/9 Cultivo semi intensivo,,,,,,,,Grower,1.8,1.8,1.8,,25,40,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 35/8 Cultivo semi intensivo,,,,,,,,Grower,2,2,2,Micropellet,25,35,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 35/7 Cultivo semi intensivo,,,,,,,,Grower,2.4,2.4,2.4,Pellet,25,35,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 30/7 Cultivo semi intensivo,,,,,,,,,,,,,25,30,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 28/7 Cultivo semi intensivo,,,,,,,,,,,,,25,28,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 25/7 Cultivo semi intensivo,,,,,,,,,,,,,25,25,https://aryagroindustrial.com/?pagename=cultivo-semi-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 35/8 Cultivo intensivo,,,,,,,,,,,,,25,35,https://aryagroindustrial.com/?pagename=cultivo-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 35/7 Cultivo intensivo,,,,,,,,,,,,,25,35,https://aryagroindustrial.com/?pagename=cultivo-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 30/7 Cultivo intensivo,,,,,,,,,,,,,25,30,https://aryagroindustrial.com/?pagename=cultivo-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 28/7 Cultivo intensivo,,,,,,,,,,,,,25,28,https://aryagroindustrial.com/?pagename=cultivo-intensivo,2026-12-02
+mexico,ARY Agroindustrial,Camarón 25/7 Cultivo intensivo,,,,,,,,,,,,,25,25,https://aryagroindustrial.com/?pagename=cultivo-intensivo,2026-12-02

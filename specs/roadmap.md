@@ -147,7 +147,7 @@ Cada fase: fixture real, un test por REQ y 3 o más productos contrastados con l
 
 Una fase por fuente. Mismas reglas que R16: fixture real, un test por REQ y 3 o más productos contrastados. Si no aparece una fuente → `[-]` con la evidencia.
 
-- [ ] **R17.1 — ARY Agroindustrial (México)**: buscar las dos fichas de cultivo en otras copias (todas las capturas de Wayback con comodín, archive.today, `r.jina.ai`, redes sociales, PDF indexados).
+- [x] **R17.1 — ARY Agroindustrial (México)** [validación](features/R17.1-ary/validation.md): 11 filas (6 semi intensivo + 5 intensivo) leyendo `/?pagename=<slug>`, porque el 404 venía del `.htaccess` roto; tamaño y presentación desde las 3 fichas cuyo nombre coincide con la pestaña. Antes: buscar las dos fichas de cultivo en otras copias (todas las capturas de Wayback con comodín, archive.today, `r.jina.ai`, redes sociales, PDF indexados).
 - [ ] **R17.2 — ARECA (Honduras)**: distribuidora en Choluteca + [catálogo de camarón](https://www.areca.com.gt/camaron/) con fichas (CHT, SHT, IM, Plus, Premium, Camarón Max). Antes de escribir código, hay que decidir si alcanza como en R15.2 (oficina local + ficha).
 - [ ] **R17.3 — INVE vía Solacua (Panamá)**: [Breed-S, Epac, Frippak, Lansy](https://www.solacua.com/categoria-producto/productos/camaron/nutricion-camaron/alimentos-balanceados-camaron/). Hay que acreditar que la venta sea en Panamá.
 - [ ] **R17.4 — Cargill/ALCON (Honduras) y Purina (Nicaragua)**: buscar una dieta con nombre en una fuente local.
