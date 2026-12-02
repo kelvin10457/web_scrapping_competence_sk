@@ -90,3 +90,7 @@ Pendientes: precios públicos; firma comercial confirmada; tallas por producto d
 ## Cobertura R13.5
 
 Power BI contiene solo Nicovita (35 filas). Las cuatro líneas de INVE documentadas vía Servigroup no tienen fila. El directorio de Aquafauna acredita a Bio Larva como distribuidor, pero no identifica qué variantes vende. [Fuentes, alcance de SENASA y contraste por país](../../../specs/features/R13.5-cubrimiento-mercados/validation.md).
+
+## ARECA (R17.2, 2026-12-02)
+
+`--pais honduras --empresa areca`. ARECA (Vitali Alimentos, Guatemala) se vende en Honduras a través de la **Distribuidora ARECA Honduras** (Choluteca), según su [portada](https://areca.com.gt/). Si la portada deja de listarla, el scraper falla a propósito. Hay 12 filas: [Camarón (CHT)](https://www.areca.com.gt/producto-camaron-cht/) y [Camarón SHT](https://www.areca.com.gt/camaronsht/), de 25, 28, 30, 32, 35 y 40 %. La proteína sale del «Análisis proximal garantizado» de cada dieta, que es un PNG transparente leído con OCR después de componerlo sobre blanco. Las imágenes se emparejan con los títulos por orden. Todas las filas van como Pellet. Grain Meal/Grain Pellet quedan fuera porque no son dietas; IM, Plus, Premium y Camarón Max, porque no tienen ficha. [Validación](../../../specs/features/R17.2-areca/validation.md).
