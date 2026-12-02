@@ -51,3 +51,7 @@ Power BI contiene 162 filas en 13 libros, incluidas 14 de Cargill/Aquaxcel y 11 
 ## Megasupply vía Acuaequipos (R16.3)
 
 `--pais mexico --empresa megasupply`. [Catálogo PDF 2024 de Acuaequipos](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf) (distribuidor en Cd. Obregón), pp. 18–24: MegaSphe (6 calibres), MegaFlake, MEGATURE-M y MegaLikuid A/B/C, 11 filas. `empresa` = «Megasupply», como en Ecuador; Acuaequipos solo aparece en `fuente_url` (con `#page=N`). Las páginas se reconocen por su texto. La proteína de MegaLikuid es en peso húmedo, como en Ecuador; su empaque (botella de 1 litro) queda vacío. El PDF pesa 46 MB: el fixture solo tiene las 7 páginas. [Validación](../../../specs/features/R16.3-megasupply/validation.md).
+
+## AlgaMar / Kelproducts (R16.4)
+
+`--pais mexico --empresa algamar`. Algas Marinas, S. A. (Ensenada). La [página acuícola](https://kelproducts-eng.com/aquacultural) y sus PDF dan 403 (desafío anti-bot): la página se lee con `r.jina.ai` y la [ficha técnica de Algamaron](https://www.kelproducts-eng.com/_files/ugd/26c86c_1cbfe3cd164b456a8203937aa6429dd9.pdf) (PDF de imagen, OCR) se baja de `26c86c.filesusr.com`. Si la página deja de enlazar esa ficha, el scraper falla a propósito. Hay 2 filas, Micropellet 30/35 y Pellet 30/35, extruidas y en saco de 25 kg. La proteína queda vacía porque la ficha da un rango, 25–35 %. [Validación](../../../specs/features/R16.4-algamar/validation.md).
