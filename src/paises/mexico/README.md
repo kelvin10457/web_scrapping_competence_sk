@@ -47,3 +47,7 @@ Power BI contiene 162 filas en 13 libros, incluidas 14 de Cargill/Aquaxcel y 11 
 ## Nutrimentos Acuícolas Azteca (R16.2)
 
 `--pais mexico --empresa azteca`. [Página de la planta](https://aztecamexico.mx/planta-de-produccion/) (Tlaquepaque, Jalisco): Alimento Iniciador (40 %, saco 25 kg), Crecimiento (35 %, 40 kg) y Engorde Premium (sin %, 40 kg). Solo cuenta la grilla bajo «Nuestras Versiones de Alimento»: las tarjetas del proceso usan la misma clase. Etapas con `detectar_etapas` sobre cada tarjeta. [Validación](../../../specs/features/R16.2-azteca/validation.md).
+
+## Megasupply vía Acuaequipos (R16.3)
+
+`--pais mexico --empresa megasupply`. [Catálogo PDF 2024 de Acuaequipos](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf) (distribuidor en Cd. Obregón), pp. 18–24: MegaSphe (6 calibres), MegaFlake, MEGATURE-M y MegaLikuid A/B/C, 11 filas. `empresa` = «Megasupply», como en Ecuador; Acuaequipos solo aparece en `fuente_url` (con `#page=N`). Las páginas se reconocen por su texto. La proteína de MegaLikuid es en peso húmedo, como en Ecuador; su empaque (botella de 1 litro) queda vacío. El PDF pesa 46 MB: el fixture solo tiene las 7 páginas. [Validación](../../../specs/features/R16.3-megasupply/validation.md).

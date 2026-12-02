@@ -1,0 +1,12 @@
+﻿pais,empresa,nombre_producto,es_producto_de_salud,etapa_reproductores,etapa_larva,etapa_post_larva,etapa_precria,etapa_post_transferencia,etapa_engorde,etapa_skt,tamano_pellet_mm,particula_min_mm,particula_max_mm,tipo_presentacion,empaque_kg,proteina_pct,fuente_url,fecha_extraccion
+mexico,Megasupply,MegaSphe 75-100 µm,,False,True,True,True,False,False,Hatchery,0.075-0.1,0.075,0.1,Microextruido,1,55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaSphe 100-150 µm,,False,True,True,True,False,False,Hatchery,0.1-0.15,0.1,0.15,Microextruido,1,55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaSphe 150-250 µm,,False,True,True,True,False,False,Hatchery,0.15-0.25,0.15,0.25,Microextruido,3,55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaSphe 250-350 µm,,False,True,True,True,False,False,Hatchery,0.25-0.35,0.25,0.35,Microextruido,"3,10,12,20",55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaSphe 350-500 µm,,False,True,True,True,False,False,Hatchery,0.35-0.5,0.35,0.5,Microextruido,"10,12,20",55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaSphe 500-800 µm,,False,True,True,True,False,False,Hatchery,0.5-0.8,0.5,0.8,Microextruido,"10,12,20",55,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=18,2026-12-02
+mexico,Megasupply,MegaFlake,,False,True,True,False,False,False,Hatchery,,,,Hojuela,"5,7,9,10",45,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=20,2026-12-02
+mexico,Megasupply,MEGATURE-M,,True,False,False,False,False,False,,,,,Pellet,"10,20",45,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=21,2026-12-02
+mexico,Megasupply,MegaLikuid A,,False,True,True,False,False,False,Hatchery,0.005-0.05,0.005,0.05,Líquido,,6.5,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=22,2026-12-02
+mexico,Megasupply,MegaLikuid B,,False,True,True,False,False,False,Hatchery,0.05-0.12,0.05,0.12,Líquido,,6.5,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=23,2026-12-02
+mexico,Megasupply,MegaLikuid C,,False,True,True,False,False,False,Hatchery,0.12-0.4,0.12,0.4,Líquido,,8.5,https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf#page=24,2026-12-02
