@@ -1,8 +1,16 @@
 # Nicaragua
 
-**Sin fuente pública automatizable** (verificado 2026-10-19). Nicovita lo atiende desde Honduras pero no publica catálogo propio (`?pais=nicaragua` no devuelve productos); Aquaxcel/Cargill y BioMar no tienen página ni distribuidor público.
+**Fuente automatizada (R15.2, 2026-12-02): Prilabsa**, distribuidor con oficina y bodega en Chinandega. Decisión del usuario: basta como evidencia de oferta si la dieta tiene ficha técnica PDF.
 
-Los productos se cargan a mano desde la GUI (campo `pais` = `nicaragua`) o en `data/competencia_human.xlsx`. **No se duplican filas de otros países.**
+| Módulo | Qué hace |
+|---|---|
+| `prilabsa_scraper.py` | Portada de `www.prilabsa.com` (SPA) → `assets/index-*.js` → `assets/cotizacion-*.js` → inventario de la categoría alimentos con su PDF; baja las fichas a `data/raw/prilabsa_ni/` (30 días) |
+| `prilabsa_parser.py` | Ficha suelta → filas, una por tamaño publicado (formatos propios de las fichas; reusa los helpers de `paises/ecuador/prilabsa_parser.py`) |
+| `prilabsa.py` | `empresa` = fabricante: ficha PDF → descripción del sitio → índice del catálogo regional (coincidencia exacta del nombre). Sin fabricante o con ficha en actualización, se avisa y queda fuera |
+
+Comando: `pipeline.py --pais nicaragua --empresa prilabsa` → `data/powerbi/nicaragua/{Zeigler,Mackay Marine,Higashimaru}.xlsx`. La API `productos.prilabsa.com/wp-json/wp/v2/productos` no sirve: no trae el PDF.
+
+Nicovita no publica productos para Nicaragua (`?pais=nicaragua` = 0, verificado 2026-12-02). Los productos de otras empresas se cargan a mano en `data/competencia_human.xlsx` (campo `pais` = `nicaragua`). **No se duplican filas de otros países.**
 
 
 ## Descubrimiento R8.3 (2026-11-09)

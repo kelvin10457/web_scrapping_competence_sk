@@ -23,7 +23,7 @@ def test_listar_filters_by_pais_and_empresa():
     assert all(p == "ecuador" for p, _ in fuentes.listar(pais="ecuador"))
     assert fuentes.listar(empresa="haid") == [("ecuador", "haid")]
     assert {p for p, _ in fuentes.listar(empresa="nicovita")} == {"ecuador", "honduras", "mexico", "peru"}
-    assert fuentes.listar(pais="nicaragua") == []
+    assert fuentes.listar(pais="nicaragua") == [("nicaragua", "prilabsa")]  # R15.2
 
 
 def test_run_fuente_unknown_raises():

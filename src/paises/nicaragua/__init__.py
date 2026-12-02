@@ -1,6 +1,6 @@
 """Nicaragua: fuentes automatizadas. Ver README.md de esta carpeta."""
 
 # Empresas con modulo paises/nicaragua/<empresa>.py que expone run().
-FUENTES = []
+FUENTES = ['prilabsa']
 
-# Sin fuente publica automatizable: se carga a mano por la GUI (competencia_human).
+# R15.2: Prilabsa (oficina en Chinandega) con las fichas de www.prilabsa.com.

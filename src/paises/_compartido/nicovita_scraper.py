@@ -96,7 +96,7 @@ def fetch(url: str, session: requests.Session | None = None) -> str:
                 return path.read_text(encoding="utf-8", errors="replace")
             raise
     HTML_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(texto, encoding="utf-8")
+    path.write_text(texto, encoding="utf-8", newline="")
     return texto
 
 

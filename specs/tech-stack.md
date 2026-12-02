@@ -43,7 +43,7 @@ Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuad
 | `etapa_skt` | texto | `Hatchery`, `Nursery`, `Pre Grower`, `Grower` (ver regla abajo) |
 | `tamano_pellet_mm` | texto | Tal cual lo publica la fuente; puede ser un rango (`1.2-1.5`) |
 | `particula_min_mm` | número decimal | Extremo inferior del rango; si es un solo valor, ese mismo. Si el tamaño es `<X` (solo máximo publicado, Prilabsa), vacío |
-| `particula_max_mm` | número decimal | Extremo superior |
+| `particula_max_mm` | número decimal | Extremo superior. Si el tamaño es `>X` (solo mínimo publicado, fichas de Prilabsa en R15.2), vacío |
 | `tipo_presentacion` | texto | `Extruido`, `Granulado`, `Líquido`, `Microencapsulado`, `Microextruido`, `Microgranulado`, `Microparticulado`, `Nauplios de artemia`, `Otro`, `Pellet`, `Polvo`, `Quistes de artemia`, `Suspensión`. Un valor fuera de esta lista **no es un error**: se conserva y se avisa |
 | `proteina_pct` | número decimal | Porcentaje tal cual: `35`, `37.5` (no `0.375`). Los parsers lo asignan con `schema.normalize_proteina` (acepta coma decimal; ambiguo o fuera de (1, 100] → vacío) |
 | `fuente_url` (sólo Honduras, México, Nicaragua, Panamá y Perú) | texto | Enlace HTTP(S) de la fila original, también en cargas manuales. Celda vacía si no hay enlace. |

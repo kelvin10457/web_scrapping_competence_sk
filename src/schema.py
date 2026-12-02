@@ -456,6 +456,10 @@ def parse_particula_range(tamano_pellet_mm: str | None) -> tuple[float | None, f
     m = re.fullmatch(r"\s*<\s*(\d+(?:\.\d+)?)\s*", tamano_pellet_mm)
     if m:
         return None, float(m.group(1))
+    # ">0.05" (fichas de Prilabsa, R15.2): solo hay minimo publicado.
+    m = re.fullmatch(r"\s*>\s*(\d+(?:\.\d+)?)\s*", tamano_pellet_mm)
+    if m:
+        return float(m.group(1)), None
     m = _TAMANO_RANGE_RE.search(tamano_pellet_mm)
     if m:
         return float(m.group(1)), float(m.group(2))

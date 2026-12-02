@@ -16,7 +16,7 @@ def test_subtipo_royal_pepper_se_convierte_en_mm():
 ])
 def test_tabla_actual_no_hereda_atributos_de_otra_ficha(slug, talla, grado):
     filas = haid_parser.parse_product(f"https://www.haid.com.ec/{slug}/",
-                                      (MUESTRA / f"{slug}.html").read_text(), None)
+                                      (MUESTRA / f"{slug}.html").read_text(encoding="utf-8"), None)
     fila, = [r for r in filas if (r["tamano_pellet_mm"], r["proteina_pct"]) == (talla, grado)]
     assert fila["empaque_kg"] is None and fila["tipo_presentacion"] is None
 

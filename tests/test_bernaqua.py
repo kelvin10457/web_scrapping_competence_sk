@@ -11,11 +11,11 @@ BIO = "biospheres-alimento-zoea-mysis-pl-50-pl-300"
 
 
 def parse(slug, **extra):
-    return parser.parse_product(BASE + slug + "/", (FIX / f"{slug}.html").read_text(), **extra)
+    return parser.parse_product(BASE + slug + "/", (FIX / f"{slug}.html").read_text(encoding="utf-8"), **extra)
 
 
 def test_req1_descubre_las_nueve_fichas_mexicanas():
-    urls = scraper.discover_product_urls((FIX / "listado.html").read_text())
+    urls = scraper.discover_product_urls((FIX / "listado.html").read_text(encoding="utf-8"))
     assert len(urls) == 9
     assert set(urls) == {BASE + f.stem + "/" for f in FIX.glob("*.html") if f.stem != "listado"}
 
@@ -50,10 +50,10 @@ def test_req4_registro_mexico_y_recorrido_completo_sin_red(monkeypatch):
 
     def html(url, session):
         slug = "listado" if url == scraper.LISTING_URL else url.rstrip("/").split("/")[-1]
-        return (FIX / f"{slug}.html").read_text()
+        return (FIX / f"{slug}.html").read_text(encoding="utf-8")
 
     monkeypatch.setattr(scraper, "fetch", html)
-    monkeypatch.setattr(scraper, "leer_pdf", lambda url, session: (FIX / (Path(url).stem + ".ocr.txt")).read_text())
+    monkeypatch.setattr(scraper, "leer_pdf", lambda url, session: (FIX / (Path(url).stem + ".ocr.txt")).read_text(encoding="utf-8"))
     monkeypatch.setattr(scraper, "descargar", lambda url, session: (FIX / Path(url).name).read_bytes())
     rows = fuentes.run_fuente("mexico", "bernaqua")
     assert {(r["pais"], r["empresa"]) for r in rows} == {("mexico", "Bernaqua")}
@@ -61,7 +61,7 @@ def test_req4_registro_mexico_y_recorrido_completo_sin_red(monkeypatch):
 
 
 def test_req5_pdf_calibres_empaques_y_etapas_por_variante():
-    rows = parse(BIO, pdf=(FIX / "ficha_tec_biospheres.ocr.txt").read_text())
+    rows = parse(BIO, pdf=(FIX / "ficha_tec_biospheres.ocr.txt").read_text(encoding="utf-8"))
     assert {(r["nombre_producto"], r["tamano_pellet_mm"], r["empaque_kg"],
              r["etapa_larva"], r["etapa_post_larva"]) for r in rows} == {
         ("Bernaqua BioSpheres Zoea", "0.02-0.06", "0.5,4", True, False),
@@ -70,6 +70,6 @@ def test_req5_pdf_calibres_empaques_y_etapas_por_variante():
         ("Bernaqua BioSpheres PL 300", "0.2-0.4", "1,5", False, True),
     }
     assert [c["campo"] for r in rows for c in r.get("_conflictos", [])] == ["nombre_producto"]
-    r, = parse("royal-oyster", pdf=(FIX / "ficha_tec_royal_oyster.ocr.txt").read_text())
+    r, = parse("royal-oyster", pdf=(FIX / "ficha_tec_royal_oyster.ocr.txt").read_text(encoding="utf-8"))
     assert (r["tamano_pellet_mm"], r["empaque_kg"], r["tipo_presentacion"]) == ("3", "5", "Extruido")
     assert r["etapa_reproductores"] and not r["etapa_larva"]

@@ -131,37 +131,82 @@ def _tipo(ficha: str, paren: str | None, texto: str) -> str | None:
     return None
 
 
+# Marca de agua invertida de las fichas sueltas de www.prilabsa.com (R15.2).
+_MARCA_AGUA = "moc.asbalirp.www"
+
+
+def lineas(texto: str) -> list[str]:
+    """Renglones con contenido, sin la marca de agua de las fichas sueltas."""
+    return [ln.strip() for ln in texto.splitlines() if ln.strip() and ln.strip() != _MARCA_AGUA]
+
+
+def clave_titulo(nombre: str) -> str:
+    """Nombre comparable: sin paréntesis, sin signos ni espacios, en mayúsculas."""
+    return re.sub(r"[^A-Z0-9]", "", re.sub(r"\([^)]*\)", "", nombre.upper()))
+
+
+def registros_ficha(page, texto: str, empresa: str, url: str, hoy: str) -> list[dict]:
+    """Filas de una ficha (una página): una por tamaño publicado."""
+    renglones = lineas(texto)
+    if not renglones:
+        return []
+    titulo = renglones[0]
+    m = _TITULO_RE.match(titulo)
+    ficha, paren = (m.group(1).strip(), m.group(2)) if m else (titulo, None)
+    if paren and paren.strip().upper() in {k.upper() for k in FABRICANTES.values()}:
+        paren = None  # "FLAKE NEGRO (Zeigler)": el paréntesis es el fabricante, no la presentación
+    tamanos = [(e, t) for e in _etiquetas_micras(page) if (t := _tamano(e))]
+    if not tamanos:
+        tamanos = [(f"{h} {a}-{b}", f"{_mm(a)}-{_mm(b)}") for h, a, b in _HASH_RE.findall(texto)]
+    if not tamanos:
+        tamanos = _tamanos_bajo_titulo(texto)
+    envase_por_tamano = _envase_por_tamano(texto)
+    base = schema.empty_record(empresa)
+    base.update(schema.columnas_etapa(schema.detectar_etapas(_ENCABEZADO_TABLA_RE.sub(" ", texto))))
+    base.update({"_etapas_detectadas": True, "_ficha": ficha, "fuente_url": url,
+                 "fecha_extraccion": hoy, "proteina_pct": _proteina(texto),
+                 "empaque_kg": _empaque(texto), "tipo_presentacion": _tipo(ficha, paren, texto)})
+    records = []
+    for etiqueta, tamano in tamanos or [(None, None)]:
+        r = dict(base)
+        r["nombre_producto"] = f"{ficha} {' '.join(etiqueta.split())} micras" if etiqueta else ficha
+        r["tamano_pellet_mm"] = tamano
+        if etiqueta and etiqueta.strip() in envase_por_tamano:
+            r["empaque_kg"] = envase_por_tamano[etiqueta.strip()]
+        records.append(r)
+    return records
+
+
+def _paginas_alimentos(pdf, textos):
+    """(page, texto, empresa) de cada ficha de la sección Alimentos del catálogo."""
+    indice = next((t for t in textos if re.search(r"^Alimentos\s*$", t, re.M) and "Zeigler" in t), "")
+    rangos = _rangos_indice(indice)
+    for page, texto in zip(pdf.pages, textos):
+        n = _numero_impreso(page)
+        empresa = next((e for d, h, e in rangos if n is not None and d <= n < h), None)
+        if empresa is not None:
+            yield page, texto, empresa
+
+
+def empresas_por_titulo(path: Path) -> dict[str, str]:
+    """{clave_titulo: fabricante} del catálogo: el primer renglón de cada ficha
+    y los dos primeros juntos ("SHRIMP MEAL" + "STARTER 55-15"). R15.2."""
+    out = {}
+    with pdfplumber.open(path) as pdf:
+        textos = [p.extract_text() or "" for p in pdf.pages]
+        for _page, texto, empresa in _paginas_alimentos(pdf, textos):
+            renglones = lineas(texto)
+            out[clave_titulo(renglones[0])] = empresa
+            if len(renglones) > 1:
+                out[clave_titulo(renglones[0] + " " + renglones[1])] = empresa
+    return out
+
+
 def parse_pdf(path: Path, url: str = PDF_URL) -> list[dict]:
     hoy = datetime.date.today().isoformat()
     records = []
     with pdfplumber.open(path) as pdf:
         textos = [p.extract_text() or "" for p in pdf.pages]
-        indice = next((t for t in textos if re.search(r"^Alimentos\s*$", t, re.M) and "Zeigler" in t), "")
-        rangos = _rangos_indice(indice)
-        for page, texto in zip(pdf.pages, textos):
-            n = _numero_impreso(page)
-            empresa = next((e for d, h, e in rangos if n is not None and d <= n < h), None)
-            if empresa is None:
-                continue
-            titulo = texto.strip().splitlines()[0].strip()
-            m = _TITULO_RE.match(titulo)
-            ficha, paren = (m.group(1).strip(), m.group(2)) if m else (titulo, None)
-            tamanos = [(e, t) for e in _etiquetas_micras(page) if (t := _tamano(e))]
-            if not tamanos:
-                tamanos = [(f"{h} {a}-{b}", f"{_mm(a)}-{_mm(b)}") for h, a, b in _HASH_RE.findall(texto)]
-            if not tamanos:
-                tamanos = _tamanos_bajo_titulo(texto)
-            envase_por_tamano = _envase_por_tamano(texto)
-            base = schema.empty_record(empresa)
-            base.update(schema.columnas_etapa(schema.detectar_etapas(_ENCABEZADO_TABLA_RE.sub(" ", texto))))
-            base.update({"_etapas_detectadas": True, "_ficha": ficha, "fuente_url": url,
-                         "fecha_extraccion": hoy, "proteina_pct": _proteina(texto),
-                         "empaque_kg": _empaque(texto), "tipo_presentacion": _tipo(ficha, paren, texto)})
-            for etiqueta, tamano in tamanos or [(None, None)]:
-                r = dict(base)
-                r["nombre_producto"] = f"{ficha} {' '.join(etiqueta.split())} micras" if etiqueta else ficha
-                r["tamano_pellet_mm"] = tamano
-                if etiqueta and etiqueta.strip() in envase_por_tamano:
-                    r["empaque_kg"] = envase_por_tamano[etiqueta.strip()]
-                records.append(r)
+        for page, texto, empresa in _paginas_alimentos(pdf, textos):
+            records.extend(registros_ficha(page, texto, empresa, url, hoy))
     return records
