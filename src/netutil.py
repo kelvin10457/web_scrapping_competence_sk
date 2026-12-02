@@ -33,7 +33,8 @@ _BLOCK_MARKERS = ("perfdrive.com", "captcha")
 # Solo los sitios que SI mostraron captcha o 429 se piden con pausas; el resto va sin
 # pausas (decision del usuario). Para agregar un sitio que empiece a bloquear,
 # basta sumar su dominio aqui.
-PACED_HOSTS = {"nicovita.com", "agrizon.com"}
+# r.jina.ai: lector publico gratuito (20 consultas/min sin clave), respaldo de Nicovita (R15.1).
+PACED_HOSTS = {"nicovita.com", "agrizon.com", "r.jina.ai"}
 
 # Ritmo (se desactiva en tests con ENABLED = False o SCRAPER_NO_PAUSE=1).
 ENABLED = True

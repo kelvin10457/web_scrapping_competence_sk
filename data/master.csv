@@ -423,3 +423,34 @@ panama,NasaFeed,AQUANASA 30,,False,False,True,True,True,True,Nursery,,,,Pellet,4
 panama,NasaFeed,AQUANASA 35,,False,False,True,True,True,True,Nursery,,,,Pellet,45.36,35,https://web.archive.org/web/20240830070946id_/https://nasafeed.com/files/Ficha-Tecnica-Linea-Premium-Aquanasa.pdf,2026-11-09
 panama,Italcol,AQUACAMARON 35,,False,False,False,False,False,True,Grower,,,,,,35,https://italcol.com/producto/camaron-levante/,2026-11-09
 panama,Farallon Aquaculture,MateMAX,,True,False,False,False,False,False,,,,,Extruido,"1,2,10",,https://seatechpanama.com/matemax/,2026-11-20
+peru,Nicovita,Nicovita Classic AD,False,False,False,False,False,False,True,Grower,2.5,2.5,2.5,Pellet,25,28,https://nicovita.com/productos/nicovita-classic-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic AD,False,False,False,False,False,False,True,Grower,2.0,2,2,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic AD,False,False,False,False,False,False,True,Grower,2.5,2.5,2.5,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Nursery,0.5-1.0,0.5,1,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Nursery,1.2,1.2,1.2,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Pre Grower,1.6,1.6,1.6,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.0,2,2,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,35,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,30,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.0,2,2,Pellet,25,28,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,28,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Classic,False,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,25,https://nicovita.com/productos/nicovita-classic-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal AD,False,False,False,False,False,False,True,Grower,2.0,2,2,Pellet,25,25,https://nicovita.com/productos/nicovita-katal-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal AD,False,False,False,False,False,False,True,Grower,2.0,2,2,Pellet,25,30,https://nicovita.com/productos/nicovita-katal-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal AD,False,False,False,False,False,False,True,Nursery,1.2,1.2,1.2,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal AD,False,False,False,False,False,False,True,Grower,2.0,2,2,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal AD,False,False,False,False,False,False,True,Grower,2.5,2.5,2.5,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-ad-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal,False,False,False,True,True,True,True,Nursery,0.8,0.8,0.8,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal,False,False,False,True,True,True,True,Nursery,1.2,1.2,1.2,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal,False,False,False,True,True,True,True,Pre Grower,1.6,1.6,1.6,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal,False,False,False,True,True,True,True,Grower,2.0,2,2,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-peru/,2026-12-01
+peru,Nicovita,Nicovita Katal,False,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,35,https://nicovita.com/productos/nicovita-katal-peru/,2026-12-01
+peru,Nicovita,Nicovita Origin,False,False,False,True,False,False,False,Nursery,0.3,0.3,0.3,Extruido,"10,20",45,https://nicovita.com/productos/nicovita-origin-peru/,2026-12-01
+peru,Nicovita,Nicovita Origin,False,False,False,True,False,False,False,Nursery,0.5,0.5,0.5,Extruido,"10,20",45,https://nicovita.com/productos/nicovita-origin-peru/,2026-12-01
+peru,Nicovita,Nicovita Origin,False,False,False,True,False,False,False,Nursery,0.8,0.8,0.8,Extruido,"10,20",45,https://nicovita.com/productos/nicovita-origin-peru/,2026-12-01
+peru,Nicovita,Nicovita Origin Precria,False,False,False,True,True,False,False,Nursery,0.8,0.8,0.8,Extruido,25,40,https://nicovita.com/productos/nicovita-origin-precria-peru/,2026-12-01
+peru,Nicovita,Nicovita Térap,True,False,False,True,True,True,True,Nursery,0.8,0.8,0.8,Pellet,25,40,https://nicovita.com/productos/nicovita-terap-peru/,2026-12-01
+peru,Nicovita,Nicovita Térap,True,False,False,True,True,True,True,Nursery,0.8,0.8,0.8,Pellet,25,35,https://nicovita.com/productos/nicovita-terap-peru/,2026-12-01
+peru,Nicovita,Nicovita Térap,True,False,False,True,True,True,True,Nursery,1.2,1.2,1.2,Pellet,25,35,https://nicovita.com/productos/nicovita-terap-peru/,2026-12-01
+peru,Nicovita,Nicovita Térap,True,False,False,True,True,True,True,Grower,2.0,2,2,Pellet,25,35,https://nicovita.com/productos/nicovita-terap-peru/,2026-12-01
+peru,Nicovita,Nicovita Térap,True,False,False,True,True,True,True,Grower,2.5,2.5,2.5,Pellet,25,35,https://nicovita.com/productos/nicovita-terap-peru/,2026-12-01

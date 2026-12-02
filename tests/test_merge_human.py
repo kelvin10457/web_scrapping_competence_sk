@@ -501,7 +501,7 @@ def test_human_row_without_pais_defaults_to_ecuador_in_apply_merge():
 
 
 def test_validate_rows_rejects_unknown_pais():
-    errors = merge_human.validate_rows(_human_df(_human_row(pais="peru", empresa="X", nombre_producto="Y")))
+    errors = merge_human.validate_rows(_human_df(_human_row(pais="colombia", empresa="X", nombre_producto="Y")))
     assert any("pais" in e for e in errors)
 
 

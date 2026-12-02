@@ -266,7 +266,7 @@ def test_schema_renames_etapa_and_clasificacion_camaron():
 
 def test_pais_is_first_column_and_values_are_defined():
     assert schema.SCHEMA_COLUMNS[0] == "pais"
-    assert set(schema.PAIS_VALUES) == {"ecuador", "honduras", "nicaragua", "panama", "mexico"}
+    assert set(schema.PAIS_VALUES) == {"ecuador", "honduras", "nicaragua", "panama", "mexico", "peru"}
 
 
 def test_resolver_campo_aplica_reglas_en_orden():

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 # Orden exacto de columnas para todos los CSV (por empresa y master.csv).
 # Paises validos para la columna "pais" (docs/historico/PLAN_REGIONAL.md 2.1): pais donde se
 # vende/publica el producto, no donde se fabrica.
-PAIS_VALUES = ("ecuador", "honduras", "nicaragua", "panama", "mexico")
+PAIS_VALUES = ("ecuador", "honduras", "nicaragua", "panama", "mexico", "peru")
 
 SCHEMA_COLUMNS = [
     # Identificacion

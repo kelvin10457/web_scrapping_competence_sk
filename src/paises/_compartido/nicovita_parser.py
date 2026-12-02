@@ -45,7 +45,7 @@ _SLUG_TO_NAME = {
     "terap-e": "Nicovita Térap E+",
 }
 
-# Sufijo de pais (docs/historico/PLAN_REGIONAL.md): -ecuador/-honduras/-mexico, con "-2" opcional
+# Sufijo de pais (docs/historico/PLAN_REGIONAL.md): -ecuador/-honduras/-mexico/-peru, con "-2" opcional
 # (ej. nicovita-classic-mexico-2, alias duplicado).
 _SLUG_RE = re.compile(r"nicovita-(?P<slug>[a-z0-9\-]+?)-(?:ecuador|honduras|mexico|peru)(?:-\d+)?/?$")
 # Fallback para la linea Proterra (ver src/scrapers/nicovita.py): su URL no
@@ -53,10 +53,14 @@ _SLUG_RE = re.compile(r"nicovita-(?P<slug>[a-z0-9\-]+?)-(?:ecuador|honduras|mexi
 _SLUG_RE_SIN_PAIS = re.compile(r"nicovita\.com/productos/nicovita-(?P<slug>[a-z0-9\-]+)/?$")
 
 
+# R15.1: alias con el pais repetido dentro del slug (nicovita-katal-peru-engorde-peru).
+_PAIS_INTERMEDIO_RE = re.compile(r"-(?:ecuador|honduras|mexico|peru)(?=-)")
+
+
 def slug_from_url(url: str) -> str:
     m = _SLUG_RE.search(url)
     if m:
-        return m.group("slug")
+        return _PAIS_INTERMEDIO_RE.sub("", m.group("slug"))
     m = _SLUG_RE_SIN_PAIS.search(url)
     return m.group("slug") if m else url
 

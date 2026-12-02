@@ -18,6 +18,7 @@
 - **El vocabulario se normaliza en el parser**, con funciones de `schema.py` (`normalize_presentacion`, etapas). Lo que no está en el vocabulario se conserva y se reporta en `data/presentaciones_nuevas.csv` y en el resumen final del CLI.
 - **Conflictos:** cuando hay varios valores para un mismo campo, `schema.resolver_campo` elige uno con reglas fijas y deja el caso en `_conflictos.csv`.
 - **Ritmo:** pausas aleatorias solo para los dominios en `netutil.PACED_HOSTS` (0.5–2.5 s, y 5–12 s cada 6–10 consultas nuevas; la caché no cuenta), más caché de HTML y PDF. Presupuesto: ≤3 min por país en frío (Nicovita Honduras: 61 s). Después de un captcha, solo ese dominio pasa a 6–15 s; después de 2, no se consulta más en la corrida (R6.2).
+- **Respaldo ante captcha de Nicovita (R15.1):** la página HTML se pide al lector público `r.jina.ai` (`X-Return-Format: html`, en `PACED_HOSTS`) y la ficha PDF a su copia más reciente en Wayback (`id_`). Se aceptan sólo si son la página de Nicovita o un `%PDF`; si no, sigue el `BlockedError`.
 
 ## Esquema
 
@@ -29,7 +30,7 @@ Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuad
 
 | Columna | Tipo | Valores |
 |---|---|---|
-| `pais` | texto | `ecuador`, `mexico`, `honduras`, `nicaragua`, `panama` |
+| `pais` | texto | `ecuador`, `mexico`, `honduras`, `nicaragua`, `panama`, `peru` |
 | `empresa` | texto | Marca del fabricante (p. ej. `Cargill` para Aquaxcel) |
 | `nombre_producto` | texto | Incluye marca y submarca |
 | `es_producto_de_salud` | booleano | Función terapéutica (p. ej. anti-Vibrio), independiente de la etapa |
@@ -45,7 +46,7 @@ Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuad
 | `particula_max_mm` | número decimal | Extremo superior |
 | `tipo_presentacion` | texto | `Extruido`, `Granulado`, `Líquido`, `Microencapsulado`, `Microextruido`, `Microgranulado`, `Microparticulado`, `Nauplios de artemia`, `Otro`, `Pellet`, `Polvo`, `Quistes de artemia`, `Suspensión`. Un valor fuera de esta lista **no es un error**: se conserva y se avisa |
 | `proteina_pct` | número decimal | Porcentaje tal cual: `35`, `37.5` (no `0.375`). Los parsers lo asignan con `schema.normalize_proteina` (acepta coma decimal; ambiguo o fuera de (1, 100] → vacío) |
-| `fuente_url` (sólo Honduras, México, Nicaragua y Panamá) | texto | Enlace HTTP(S) de la fila original, también en cargas manuales. Celda vacía si no hay enlace. |
+| `fuente_url` (sólo Honduras, México, Nicaragua, Panamá y Perú) | texto | Enlace HTTP(S) de la fila original, también en cargas manuales. Celda vacía si no hay enlace. |
 
 Incluye las filas cargadas a mano (`competencia_human.xlsx`) para ese país y empresa.
 

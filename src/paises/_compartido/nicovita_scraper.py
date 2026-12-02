@@ -54,9 +54,33 @@ def cache_path(url: str) -> Path:
     return HTML_CACHE_DIR / (re.sub(r"[^a-z0-9]+", "_", url.lower()).strip("_") + ".html")
 
 
+# R15.1: desde 2026-12 nicovita.com responde con el captcha de Radware a
+# requests y tambien a curl_cffi tras pocas consultas. El lector publico
+# r.jina.ai (gratuito, sin clave) devuelve el HTML renderizado de la misma
+# pagina; las fichas PDF no tienen captcha y se siguen pidiendo directo.
+PROXY_URL = "https://r.jina.ai/"
+_PAGINA_NICOVITA_RE = re.compile(r"<title>[^<]*»\s*Nicovita\s*</title>", re.I)
+
+
+def _via_lector(url: str, session) -> str | None:
+    """HTML de `url` leido por r.jina.ai, o None si no trae la pagina real."""
+    try:
+        r = netutil.get(session, PROXY_URL + url, retries=2,
+                        headers={**HEADERS, "X-Return-Format": "html"}, timeout=90)
+    except (netutil.BlockedError, requests.RequestException):
+        return None
+    texto = r.text if r.status_code == 200 else ""
+    # El captcha se titula "Radware Captcha Page"; las paginas reales tambien
+    # cargan el script de Radware (perfdrive), por eso se valida el titulo.
+    if not _PAGINA_NICOVITA_RE.search(texto):
+        return None
+    return texto
+
+
 def fetch(url: str, session: requests.Session | None = None) -> str:
     """HTML de una URL: cache de 24 h -> red (con pausa de cortesia) -> si el
-    sitio bloquea, cualquier copia guardada (aunque sea vieja o manual)."""
+    sitio bloquea, el lector r.jina.ai -> cualquier copia guardada (aunque sea
+    vieja o manual)."""
     path = cache_path(url)
     if path.exists() and time.time() - path.stat().st_mtime < CACHE_TTL_SECONDS:
         return path.read_text(encoding="utf-8", errors="replace")
@@ -64,13 +88,16 @@ def fetch(url: str, session: requests.Session | None = None) -> str:
     try:
         r = netutil.get(s, url, headers=HEADERS, timeout=30)
         r.raise_for_status()
+        texto = r.text
     except netutil.BlockedError:
-        if path.exists():
-            return path.read_text(encoding="utf-8", errors="replace")
-        raise
+        texto = _via_lector(url, s)
+        if texto is None:
+            if path.exists():
+                return path.read_text(encoding="utf-8", errors="replace")
+            raise
     HTML_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(r.text, encoding="utf-8")
-    return r.text
+    path.write_text(texto, encoding="utf-8")
+    return texto
 
 
 MANUAL_DIR = RAW_DIR.parent.parent / "manual" / "nicovita"
@@ -99,14 +126,22 @@ def manual_pages(pais_slug: str) -> dict[str, str]:
     return pages
 
 
+def ordenar_urls(urls, pais_slug: str) -> list[str]:
+    """Las URLs "-{pais_slug}" van primero: si dos terminan siendo la misma
+    pagina (ver _canonical_key en scrape_all), la version localizada queda
+    como fuente_url en vez de un alias generico, igual que en los datos
+    historicos. R15.1: entre ellas, las que repiten el pais dentro del slug
+    (nicovita-katal-peru-engorde-peru/, alias de nicovita-katal-peru/) van al
+    final. Ninguna URL de Ecuador, Honduras o Mexico repite el pais."""
+    def clave(u: str):
+        slug = u.rstrip("/").rsplit("/", 1)[-1]
+        return (not slug.endswith(f"-{pais_slug}"), slug.count(f"-{pais_slug}") > 1, u)
+    return sorted(urls, key=clave)
+
+
 def discover_product_urls(session: requests.Session | None = None, pais_slug: str = "ecuador") -> list[str]:
     html = fetch(LIST_URL_TEMPLATE.format(pais_slug=pais_slug), session=session)
-    urls = {u.rstrip("/") + "/" for u in _PRODUCT_URL_RE.findall(html)}
-    # Las URLs "-{pais_slug}" van primero: si dos terminan siendo la misma
-    # pagina (ver _canonical_key en scrape_all), la version localizada queda
-    # como fuente_url en vez de un alias generico, igual que en los datos
-    # historicos.
-    return sorted(urls, key=lambda u: (not u.rstrip("/").endswith(f"-{pais_slug}"), u))
+    return ordenar_urls({u.rstrip("/") + "/" for u in _PRODUCT_URL_RE.findall(html)}, pais_slug)
 
 
 # Fichas mal enlazadas por el sitio: (pagina, PDF que enlaza) -> PDF real.
@@ -156,9 +191,30 @@ def download_pdf(pdf_url: str, session: requests.Session | None = None) -> bytes
     if existing.exists():
         return existing.read_bytes()
     s = session or requests
-    r = netutil.get(s, pdf_url, headers=HEADERS, timeout=30)
+    try:
+        r = netutil.get(s, pdf_url, headers=HEADERS, timeout=30)
+    except netutil.BlockedError:
+        # R15.1: tras 2 captchas netutil ya no consulta nicovita.com en la
+        # corrida; la ficha se toma de su copia publica mas reciente en Wayback
+        # (id_ = bytes originales). Solo se acepta si es un PDF.
+        copia = _pdf_de_wayback(pdf_url, s)
+        if copia is None:
+            raise
+        return copia
     r.raise_for_status()
     return r.content
+
+
+WAYBACK_TEMPLATE = "https://web.archive.org/web/{fecha}id_/{url}"
+
+
+def _pdf_de_wayback(pdf_url: str, session) -> bytes | None:
+    url = WAYBACK_TEMPLATE.format(fecha=time.strftime("%Y%m%d%H%M%S"), url=pdf_url)
+    try:
+        r = netutil.get(session, url, retries=2, headers=HEADERS, timeout=60)
+    except (netutil.BlockedError, requests.RequestException):
+        return None
+    return r.content if r.status_code == 200 and r.content.startswith(b"%PDF") else None
 
 
 def save_pdf(pdf_url: str, content: bytes) -> Path:
@@ -187,7 +243,7 @@ def scrape_all(pais_slug: str = "ecuador") -> list[dict]:
         if not manual:
             raise
         print(f"  [bloqueado: usando {len(manual)} paginas guardadas a mano en {MANUAL_DIR / pais_slug}]")
-        urls = sorted(manual, key=lambda u: (not u.rstrip("/").endswith(f"-{pais_slug}"), u))
+        urls = ordenar_urls(manual, pais_slug)
         get_html = manual.__getitem__
     for url in urls:
         html = get_html(url)

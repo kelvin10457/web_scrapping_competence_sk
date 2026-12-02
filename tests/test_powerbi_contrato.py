@@ -11,7 +11,7 @@ import powerbi
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVOS = sorted((ROOT / "data" / "powerbi").glob("*/*.xlsx"))
-ACTUALIZABLES = {"honduras", "mexico", "nicaragua", "panama"}
+ACTUALIZABLES = {"honduras", "mexico", "nicaragua", "panama", "peru"}
 
 
 @pytest.mark.skipif(not ARCHIVOS, reason="aún no se generaron los Excel de Power BI")

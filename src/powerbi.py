@@ -47,7 +47,7 @@ POWERBI_COLUMNS = [
     "tipo_presentacion",
     "proteina_pct",
 ]
-PAISES_CON_FUENTE = {"honduras", "mexico", "nicaragua", "panama"}
+PAISES_CON_FUENTE = {"honduras", "mexico", "nicaragua", "panama", "peru"}
 COLUMNAS_CON_FUENTE = POWERBI_COLUMNS + ["fuente_url"]
 TEXT_COLUMNS = [c for c in COLUMNAS_CON_FUENTE if c not in BOOLEAN_COLUMNS + DECIMAL_COLUMNS]
 

@@ -126,3 +126,8 @@ Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de ma
 ## R14 — Ecuador: revisión prioritaria solicitada el 2026-12-01
 
 - [x] **R14.1** [Carga comercial sin RSU](features/R14.1-ecuador-comercial/validation.md): 282 filas, 10 marcas, solo pasante y scraping. Siete fuentes revisadas; HAID pasa de 16 a 22 filas web. Reemplaza la carga de R12.1 en la misma carpeta de Power BI.
+
+## R15 — Scraping comercial de Perú y Nicaragua
+
+- [x] **R15.1 — Perú** [Nicovita Perú](features/R15.1-peru/validation.md): `peru` en el pipeline; catálogo `nicovita.com/?pais=peru` → 7 dietas, 31 filas con `fuente_url`. Captcha de Radware evadido con `r.jina.ai` (HTML) y Wayback (PDF). 4 productos contrastados.
+- [ ] **R15.2 — Nicaragua:** retomar las pistas comerciales de [R13.3](features/R13.3-nicaragua/validation.md), identificar una fuente que nombre dietas ofrecidas en Nicaragua e implementar su scraper. Generar los Excel por empresa con `fuente_url` y validar al menos tres productos contra la fuente local.
