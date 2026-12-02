@@ -121,7 +121,7 @@ Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de ma
 - [x] **R13.2** [INVE en Honduras via Servigroup](features/R13.2-inve-honduras/): líneas Frippak Fresh, Frippak PL FEEDS, Frippak Raceway y BREED-S FRESH verificadas con Servigroup (Honduras, RTN 06019013599601); equipo (Magneta Sep-Art) y probióticos (Sanolife MIC/PRO-2/PRO-W) filtrados; contraste ≥3 productos vs reedmariculture.com y PDF académico. [README del país](../src/paises/honduras/README.md).
 - [x] **R13.3** Dirigido a Nicaragua: anunciado Prilacentro S.A. (Zeigler, Managua) y Acuapesca (candidata sin evidencia local, Perú); Servigroup S.A. (RUC J0310000354588, listado bajo Nicaragua); Megasupply (Chinandega, FB); oferta local confirmada: Sahlman Seafoods of Nicaragua S.A. (Camarón Entero de Cultivo, Camarón Cola) y Camarones Nica (Managua). Candidatas sin evidencia local: INPESCA, CAMANICA, CEFAS. [Detalle](features/R13.3-nicaragua/validation.md).
 - [x] **R13.4** [Panamá](features/R13.4-panama/): surtido Zeigler vía Prilabsa Panamá acreditado (oficina de Prilabsa en Panamark Free Zone + fichas DDG de productos Prilabsa Al022/Al007 + LinkedIn Zeigler); registro MIDA RA-2447-23 de Excelente Camarón de Avícola Grecia vigente hasta 2028-04-10; ficha/oferta comercial sin evidencia → candidato documentado.
-- [ ] **R13.5** [Cobertura de los cuatro mercados](features/R13.5-cubrimiento-mercados/validation.md): registros y catálogos contrastados con Power BI. El catálogo mexicano de Azteca identifica tres líneas no representadas. Faltan dos rondas de fuentes distintas sin empresas ni líneas nuevas.
+- [-] **R13.5** [Cobertura de los cuatro mercados](features/R13.5-cubrimiento-mercados/validation.md): se detuvo en el límite de seis rondas, con 0/2 rondas sin novedades. Lo encontrado en México pasa a R16; Centroamérica queda como candidata documentada (decisión del usuario 2026-12-02).
 
 ## R14 — Ecuador: revisión prioritaria solicitada el 2026-12-01
 
@@ -131,3 +131,14 @@ Una fase por fuente o investigación. Rastrear empresas y líneas omitidas de ma
 
 - [x] **R15.1 — Perú** [Nicovita Perú](features/R15.1-peru/validation.md): `peru` en el pipeline; catálogo `nicovita.com/?pais=peru` → 7 dietas, 31 filas con `fuente_url`. Captcha de Radware evadido con `r.jina.ai` (HTML) y Wayback (PDF). 4 productos contrastados.
 - [x] **R15.2 — Nicaragua** [Prilabsa](features/R15.2-nicaragua/validation.md) (oficina en Chinandega; decisión del usuario 2026-12-02): fichas PDF de `www.prilabsa.com` → 17 dietas, 37 filas con `fuente_url` en Zeigler, Mackay Marine e Higashimaru. Nicovita `?pais=nicaragua` sigue en 0. 4 productos contrastados.
+
+## R16 — México: empresas nuevas encontradas en R13.5
+
+Cada fase: fixture real, un test por REQ y 3 o más productos contrastados con la fuente. `empresa` = fabricante.
+
+- [x] **R16.0** Cierre de R13.5 como descartada y alta de R16 (decisión del usuario 2026-12-02). Sin código.
+- [ ] **R16.1 — Yorba** (Sinaloa/Nayarit): [catálogo HTML](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) → Migaja Estándar/Plus, Micropellet Estándar/Plus; los porcentajes son variantes. Diatosil queda fuera (producto para el estanque).
+- [ ] **R16.2 — Nutrimentos Acuícolas Azteca** (Jalisco): [página de la planta](https://aztecamexico.mx/planta-de-produccion/) → Iniciador (40 %, saco 25 kg), Crecimiento (35 %, saco 40 kg), Engorde Premium (saco 40 kg).
+- [ ] **R16.3 — Mega-Supply vía Acuaequipos** (Cd. Obregón): [catálogo PDF 2024](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf), pp. 18–24 → MegaSphe, MegaFlake, Mega Turem, MegaLikuid A/B/C. `empresa` = Mega-Supply; Acuaequipos solo en `fuente_url`.
+- [ ] **R16.4 — Kelproducts/AlgaMar** (Ensenada): Algamaron (25–35 % de proteína), según el folleto de la [página acuícola](https://kelproducts-eng.com/aquacultural).
+- [ ] **R16.5 — ARY Agroindustrial** (Sonora): las fichas devuelven 404; se busca copia en Wayback. Sin copia → `[-]` y ARY queda como candidata, sin filas.
