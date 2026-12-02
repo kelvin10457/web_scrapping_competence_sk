@@ -139,6 +139,16 @@ Cada fase: fixture real, un test por REQ y 3 o más productos contrastados con l
 - [x] **R16.0** Cierre de R13.5 como descartada y alta de R16 (decisión del usuario 2026-12-02). Sin código.
 - [x] **R16.1 — Yorba** [validación](features/R16.1-yorba/validation.md) (Sinaloa/Nayarit): 14 filas (4 productos × % de proteína). [catálogo HTML](https://yorbaalimentosbalanceados.com/servicios-y-productos.html) → Migaja Estándar/Plus, Micropellet Estándar/Plus; los porcentajes son variantes. Diatosil queda fuera (producto para el estanque).
 - [x] **R16.2 — Nutrimentos Acuícolas Azteca** [validación](features/R16.2-azteca/validation.md) (Jalisco): 3 filas. [página de la planta](https://aztecamexico.mx/planta-de-produccion/) → Iniciador (40 %, saco 25 kg), Crecimiento (35 %, saco 40 kg), Engorde Premium (saco 40 kg).
-- [x] **R16.3 — Mega-Supply vía Acuaequipos** [validación](features/R16.3-megasupply/validation.md) (Cd. Obregón): 11 filas; `empresa` = «Megasupply», la grafía de Ecuador. [catálogo PDF 2024](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf), pp. 18–24 → MegaSphe, MegaFlake, Mega Turem, MegaLikuid A/B/C. `empresa` = Mega-Supply; Acuaequipos solo en `fuente_url`.
+- [x] **R16.3 — Megasupply vía Acuaequipos** [validación](features/R16.3-megasupply/validation.md) (Cd. Obregón): 11 filas; `empresa` = «Megasupply», la grafía de Ecuador. [catálogo PDF 2024](https://acuaequipos.mx/catalogos/Catalogo_66eb401750328_18092024.pdf), pp. 18–24 → MegaSphe, MegaFlake, Mega Turem, MegaLikuid A/B/C. Acuaequipos solo en `fuente_url`.
 - [x] **R16.4 — Kelproducts/AlgaMar** [validación](features/R16.4-algamar/validation.md) (Ensenada): 2 filas (`empresa` = AlgaMar), desde la ficha PDF vía `r.jina.ai` + `filesusr.com` + OCR; proteína vacía (rango). Algamaron (25–35 % de proteína), según el folleto de la [página acuícola](https://kelproducts-eng.com/aquacultural).
 - [-] **R16.5 — ARY Agroindustrial** [validación](features/R16.5-ary/validation.md) (Sonora): sin fuente; las dos páginas de cultivo siguen en 404 y Wayback no tiene copia (2026-12-02). ARY queda como candidata, sin filas. Antes: las fichas devuelven 404; se busca copia en Wayback. Sin copia → `[-]` y ARY queda como candidata, sin filas.
+
+## R17 — Reabrir las candidatas sin filas (decisión del usuario 2026-12-02)
+
+Una fase por fuente. Mismas reglas que R16: fixture real, un test por REQ y 3 o más productos contrastados. Si no aparece una fuente → `[-]` con la evidencia.
+
+- [ ] **R17.1 — ARY Agroindustrial (México)**: buscar las dos fichas de cultivo en otras copias (todas las capturas de Wayback con comodín, archive.today, `r.jina.ai`, redes sociales, PDF indexados).
+- [ ] **R17.2 — ARECA (Honduras)**: distribuidora en Choluteca + [catálogo de camarón](https://www.areca.com.gt/camaron/) con fichas (CHT, SHT, IM, Plus, Premium, Camarón Max). Antes de escribir código, hay que decidir si alcanza como en R15.2 (oficina local + ficha).
+- [ ] **R17.3 — INVE vía Solacua (Panamá)**: [Breed-S, Epac, Frippak, Lansy](https://www.solacua.com/categoria-producto/productos/camaron/nutricion-camaron/alimentos-balanceados-camaron/). Hay que acreditar que la venta sea en Panamá.
+- [ ] **R17.4 — Cargill/ALCON (Honduras) y Purina (Nicaragua)**: buscar una dieta con nombre en una fuente local.
+- [ ] **R17.5 — Hatchery de R11**: Cargill LiquaLife, INVE, Reed ARPods y Epicore (Ecuador). Buscar una ficha por país; en Centroamérica, reutilizar lo que salga en R17.2–R17.4.
