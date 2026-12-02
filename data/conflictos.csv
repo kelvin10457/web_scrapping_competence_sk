@@ -1,13 +1,17 @@
 ﻿pais,empresa,nombre_producto,campo,valor_elegido,regla,candidatos,fuente_url,fecha_extraccion
-ecuador,Agripac,MeM 300 – 500,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mem-300-500-20kg),https://agripac.com.ec/productos/mem-300-500/,2026-12-01
-ecuador,Agripac,Mpex 100-200,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mpex-100-200-5kg),https://agripac.com.ec/productos/mpex-100-200/,2026-12-01
-ecuador,Agripac,Mpex 200-300,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mpex-200-300-5kg),https://agripac.com.ec/productos/mpex-200-300/,2026-12-01
-ecuador,Agripac,Royal Caviar 5-50,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/royal-caviar-5-50-400-gr),https://agripac.com.ec/productos/royal-caviar-5-50/,2026-12-01
-ecuador,Agripac,Royal Caviar 50-100,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/royal-caviar-50-100-400-gr),https://agripac.com.ec/productos/royal-caviar-50-100/,2026-12-01
-ecuador,Agripac,Royal Seafood 100-200,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-100-200-1500gr),https://agripac.com.ec/productos/royal-seafood-100-200/,2026-12-01
-ecuador,Agripac,Royal Seafood 5-50,tamano_pellet_mm,,sin_regla,0.05-0.05 (subtipo) | 0.005-0.05 (titulo),https://agripac.com.ec/productos/royal-seafood-5-50/,2026-12-01
-ecuador,Agripac,Royal Seafood 5-50,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-5-50-1500-gr),https://agripac.com.ec/productos/royal-seafood-5-50/,2026-12-01
-ecuador,Agripac,Royal Seafood 50-100,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-50-100-1500gr),https://agripac.com.ec/productos/royal-seafood-50-100/,2026-12-01
-ecuador,Agripac,Royal Pepper Protein,proteina_pct,11,completado:agrizon,11 (agrizon https://agrizon.com/en/products/royal-pepper-protein-1lt),https://agripac.com.ec/productos/royal-pepper-protein/,2026-12-01
+ecuador,Agripac,MeM 300 – 500,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mem-300-500-20kg),https://agripac.com.ec/productos/mem-300-500/,2026-12-02
+ecuador,Agripac,Mpex 100-200,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mpex-100-200-5kg),https://agripac.com.ec/productos/mpex-100-200/,2026-12-02
+ecuador,Agripac,Mpex 200-300,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/mpex-200-300-5kg),https://agripac.com.ec/productos/mpex-200-300/,2026-12-02
+ecuador,Agripac,Royal Caviar 5-50,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/royal-caviar-5-50-400-gr),https://agripac.com.ec/productos/royal-caviar-5-50/,2026-12-02
+ecuador,Agripac,Royal Caviar 50-100,proteina_pct,55,completado:agrizon,55 (agrizon https://agrizon.com/en/products/royal-caviar-50-100-400-gr),https://agripac.com.ec/productos/royal-caviar-50-100/,2026-12-02
+ecuador,Agripac,Royal Seafood 100-200,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-100-200-1500gr),https://agripac.com.ec/productos/royal-seafood-100-200/,2026-12-02
+ecuador,Agripac,Royal Seafood 5-50,tamano_pellet_mm,,sin_regla,0.05-0.05 (subtipo) | 0.005-0.05 (titulo),https://agripac.com.ec/productos/royal-seafood-5-50/,2026-12-02
+ecuador,Agripac,Royal Seafood 5-50,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-5-50-1500-gr),https://agripac.com.ec/productos/royal-seafood-5-50/,2026-12-02
+ecuador,Agripac,Royal Seafood 50-100,proteina_pct,54,completado:agrizon,54 (agrizon https://agrizon.com/en/products/royal-seafood-50-100-1500gr),https://agripac.com.ec/productos/royal-seafood-50-100/,2026-12-02
+ecuador,Agripac,Royal Pepper Protein,proteina_pct,11,completado:agrizon,11 (agrizon https://agrizon.com/en/products/royal-pepper-protein-1lt),https://agripac.com.ec/productos/royal-pepper-protein/,2026-12-02
+ecuador,Epicore,Epifeed LHF1,proteina_pct,11,garantizado,11 (garantizado) | 15 (composicion),https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-LHF.pdf,2026-12-02
+ecuador,Epicore,Epifeed LHF2,proteina_pct,11,garantizado,11 (garantizado) | 15 (composicion),https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-LHF.pdf,2026-12-02
+ecuador,Epicore,Epifeed AR1,proteina_pct,10,garantizado,10 (garantizado) | 14 (composicion),https://www.epicorebionetworks.com/wp-content/uploads/2021/12/EPIFEED-AR1.pdf,2026-12-02
+ecuador,Epicore,Epi-Algae,proteina_pct,3,garantizado,3 (garantizado) | 3.7 (composicion),https://www.epicorebionetworks.com/wp-content/uploads/2026/11/EPI-ALGAE.pdf,2026-12-02
 mexico,Api-Aba,APICAMARÓN Dorado 35% 20Kg,proteina_pct,35,coincidencia,35 (titulo) | 40 (analisis) | 35 (texto) | 35 (texto),https://www.acuacultura.com.mx/productos/raceways-20-kg-2-2/,2026-12-02
 mexico,Bernaqua,Bernaqua BioSpheres PL 150,nombre_producto,Bernaqua BioSpheres PL 150,tamaños_pdf,Bernaqua BioSpheres PL 150 (tamaños_pdf) | Bernaqua BioSpheres PL 50 (titulo),https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-12-02
