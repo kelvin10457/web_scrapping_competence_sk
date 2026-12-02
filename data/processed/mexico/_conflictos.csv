@@ -1,3 +1,3 @@
 ﻿pais,empresa,nombre_producto,campo,valor_elegido,regla,candidatos,fuente_url,fecha_extraccion
-mexico,Api-Aba,APICAMARÓN Dorado 35% 20Kg,proteina_pct,35,coincidencia,35 (titulo) | 40 (analisis) | 35 (texto) | 35 (texto),https://www.acuacultura.com.mx/productos/raceways-20-kg-2-2/,2026-11-09
-mexico,Bernaqua,Bernaqua BioSpheres PL 150,nombre_producto,Bernaqua BioSpheres PL 150,tamaños_pdf,Bernaqua BioSpheres PL 150 (tamaños_pdf) | Bernaqua BioSpheres PL 50 (titulo),https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-11-20
+mexico,Api-Aba,APICAMARÓN Dorado 35% 20Kg,proteina_pct,35,coincidencia,35 (titulo) | 40 (analisis) | 35 (texto) | 35 (texto),https://www.acuacultura.com.mx/productos/raceways-20-kg-2-2/,2026-12-02
+mexico,Bernaqua,Bernaqua BioSpheres PL 150,nombre_producto,Bernaqua BioSpheres PL 150,tamaños_pdf,Bernaqua BioSpheres PL 150 (tamaños_pdf) | Bernaqua BioSpheres PL 50 (titulo),https://www.acuacultura.com.mx/productos/biospheres-alimento-zoea-mysis-pl-50-pl-300/,2026-12-02
