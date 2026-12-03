@@ -26,7 +26,7 @@ Una fila por **SKU** (un tamaño de pellet concreto) cuando la fuente lo publica
 
 ### Excel para Power BI: `data/powerbi/<pais>/<empresa>.xlsx`
 
-Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuador_comercial.py` reconstruye `data/cierres/ecuador/` desde los CSV de fuentes individuales, la hoja `REPORTE DE COMPETENCIA` del pasante (antes `reporte_viejo`, decisión 2026-12-01) y, para `Skretting.xlsx`, las columnas Skretting de «Cuadro competidores Tabla» (R18.1). El RSU, los maestros y la carga manual no son entradas. `data/cierres/evidencia_ecuador/origenes.csv` relaciona cada fila con sus fuentes. `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. La publicación ordinaria no toca los libros del cierre.
+Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuador_comercial.py` reconstruye `data/cierres/ecuador/` desde los CSV de fuentes individuales, la hoja `REPORTE DE COMPETENCIA` del pasante (antes `reporte_viejo`, decisión 2026-12-01) y, para `Skretting.xlsx`, las columnas Skretting de «Cuadro competidores Tabla» (R18.1), más las filas propias de Skretting que carga el usuario en `data/fuentes/ecuador/Skretting_manual.xlsx` (R18.3; recalcula partícula y `etapa_skt`, y ante un choque con el pasante gana el usuario). El RSU, los maestros y la carga manual no son entradas. `data/cierres/evidencia_ecuador/origenes.csv` relaciona cada fila con sus fuentes. `data/powerbi/ecuador/` sigue siendo una salida regenerable: se excluye al anexar el cierre y los demás países. La publicación ordinaria no toca los libros del cierre.
 
 | Columna | Tipo | Valores |
 |---|---|---|
@@ -44,7 +44,7 @@ Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuad
 | `tamano_pellet_mm` | texto | Tal cual lo publica la fuente; puede ser un rango (`1.2-1.5`) |
 | `particula_min_mm` | número decimal | Extremo inferior del rango; si es un solo valor, ese mismo. Si el tamaño es `<X` (solo máximo publicado, Prilabsa), vacío |
 | `particula_max_mm` | número decimal | Extremo superior. Si el tamaño es `>X` (solo mínimo publicado, fichas de Prilabsa en R15.2), vacío |
-| `tipo_presentacion` | texto | `Extruido`, `Granulado`, `Líquido`, `Microencapsulado`, `Microextruido`, `Microgranulado`, `Microparticulado`, `Nauplios de artemia`, `Otro`, `Pellet`, `Polvo`, `Quistes de artemia`, `Suspensión`. Un valor fuera de esta lista **no es un error**: se conserva y se avisa |
+| `tipo_presentacion` | texto | `Extruido`, `Granulado`, `Líquido`, `Microencapsulado`, `Microextruido`, `Microgranulado`, `Microparticulado`, `Nauplios de artemia`, `Otro`, `Pellet`, `Polvo`, `Quistes de artemia`, `Suspensión`, y desde R18.3 `Micropellet`, `Migaja`, `Microesferizado`, `Hojuela`. Un valor fuera de esta lista **no es un error**: se conserva y se avisa |
 | `proteina_pct` | número decimal | Porcentaje tal cual: `35`, `37.5` (no `0.375`). Los parsers lo asignan con `schema.normalize_proteina` (acepta coma decimal; ambiguo o fuera de (1, 100] → vacío) |
 | `fuente_url` (sólo Honduras, México, Nicaragua, Panamá y Perú) | texto | Enlace HTTP(S) de la fila original, también en cargas manuales. Celda vacía si no hay enlace. |
 

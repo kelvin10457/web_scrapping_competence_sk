@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CIERRE = ROOT / "data/cierres/ecuador"
 FILAS = {"Agripac": 58, "BioMar": 25, "Cargill": 45, "Epicore": 12, "HAID": 26, "Higashimaru": 5,
          "Mackay Marine": 12, "Megasupply": 2, "Naltech Aquatech": 9, "Nicovita": 72,
-         "Skretting": 29, "Zeigler": 28}
+         "Skretting": 38, "Zeigler": 28}
 
 
 def huellas(carpeta):
@@ -22,7 +22,7 @@ def huellas(carpeta):
 def test_cierre_aprobado_conserva_identidad_y_contrato():
     assert {f.name for f in CIERRE.iterdir()} == {f"{marca}.xlsx" for marca in FILAS}
     origenes = pd.read_csv(CIERRE.parent / "evidencia_ecuador/origenes.csv")
-    assert origenes.origen.str.match(r"^(pasante:(REPORTE DE COMPETENCIA|Cuadro competidores Tabla)!\d+$|web:\w+\.csv:\d+ https?://)").all()
+    assert origenes.origen.str.match(r"^(pasante:(REPORTE DE COMPETENCIA|Cuadro competidores Tabla)!\d+$|manual:Skretting_manual\.xlsx!\d+$|web:\w+\.csv:\d+ https?://)").all()
     esperado = set()
     for marca, total in FILAS.items():
         wb = load_workbook(CIERRE / f"{marca}.xlsx", read_only=True)

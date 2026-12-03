@@ -295,6 +295,7 @@ def test_tipo_presentacion_oficial_es_la_lista_de_tech_stack():
         "Extruido", "Granulado", "Líquido", "Microencapsulado", "Microextruido",
         "Microgranulado", "Microparticulado", "Nauplios de artemia", "Otro", "Pellet", "Polvo",
         "Quistes de artemia", "Suspensión",
+        "Micropellet", "Migaja", "Microesferizado", "Hojuela",  # R18.3
     }
 
 
@@ -378,9 +379,8 @@ def _master_r34():
 def test_presentaciones_nuevas_solo_valores_fuera_de_la_lista_oficial():
     nuevas = schema.presentaciones_nuevas(_master_r34())
     assert list(nuevas.columns) == ["pais", "empresa", "producto", "valor", "url"]
+    # R18.3: «Hojuela» pasó a la lista oficial y ya no es nueva.
     assert nuevas.to_dict("records") == [
-        {"pais": "ecuador", "empresa": "BioMar", "producto": "Exia Prime", "valor": "Hojuela",
-         "url": "https://agrizon.com/en/products/exia-prime-35-precria-0-6-0-9-mm-25-kg"},
         {"pais": "honduras", "empresa": "Nicovita", "producto": "Nicovita Classic Engorde",
          "valor": "Pelletizado",
          "url": "https://nicovita.com/productos/nicovita-classic-engorde-honduras/"},

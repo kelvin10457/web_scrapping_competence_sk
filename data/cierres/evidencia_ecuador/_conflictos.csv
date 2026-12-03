@@ -79,3 +79,8 @@ ecuador,Nicovita,Katal con Equilibrio Ionico,etapa_precria,False,pasante:REPORTE
 ecuador,Nicovita,Katal con Equilibrio Ionico,etapa_engorde,True,pasante:REPORTE DE COMPETENCIA!17,True (pasante:REPORTE DE COMPETENCIA!17) | False (pasante:REPORTE DE COMPETENCIA!39),,
 ecuador,Agripac,Feepac 28% Funtional,proteina_pct,28,nombre,27 (columna) | 28 (nombre),,
 ecuador,Agripac,FEEDPAC 35% PREMIUM 1.2mm,proteina_pct,35,nombre,3 (columna) | 35 (nombre),,
+ecuador,Skretting,Optiline,etapa_skt,Pre Grower,regla_etapa_skt,Grower (manual) | Pre Grower (regla),,
+ecuador,Skretting,Optiline,etapa_precria,False,manual:Skretting_manual.xlsx!9,False (manual:Skretting_manual.xlsx!9) | True (pasante:Cuadro competidores Tabla!9),,
+ecuador,Skretting,Optiline,etapa_engorde,True,manual:Skretting_manual.xlsx!9,True (manual:Skretting_manual.xlsx!9) | False (pasante:Cuadro competidores Tabla!9),,
+ecuador,Skretting,Ignis,etapa_skt,Hatchery,regla_etapa_skt,Nursery (manual) | Hatchery (regla),,
+ecuador,Skretting,Invita,etapa_skt,Hatchery,regla_etapa_skt,Nursery (manual) | Hatchery (regla),,

@@ -18,6 +18,8 @@ from paises.ecuador import FUENTES
 
 ROOT = Path(__file__).resolve().parents[1]
 PASANTE = ROOT / "data/fuentes/ecuador/(BI)2026 data comparativa por SKU y competidores.xlsx"
+# R18.3: filas propias de Skretting que carga el usuario (mismo formato que los libros).
+SKRETTING_MANUAL = ROOT / "data/fuentes/ecuador/Skretting_manual.xlsx"
 CIERRE = ROOT / "data/cierres/ecuador"
 AUDITORIA = ROOT / "data/cierres/evidencia_ecuador"
 MARCAS = {"BIOMAR": "BioMar", "HAID": "HAID", "AGRIPAC": "Agripac", "NICOVITA": "Nicovita",
@@ -137,6 +139,42 @@ def leer_skretting(path):
         yield row
 
 
+def leer_skretting_manual(path):
+    """R18.3: filas de Skretting cargadas por el usuario en el formato de los
+    libros publicados. Las columnas derivadas (partícula mín./máx. y
+    etapa_skt) se recalculan; si lo escrito difiere, queda en _conflictos.csv."""
+    wb = load_workbook(path, read_only=True, data_only=True)
+    try:
+        filas = iter(wb["datos"].iter_rows(values_only=True))
+        encabezado = [str(v or "").strip() for v in next(filas)]
+        for n, valores in enumerate(filas, 2):
+            c = dict(zip(encabezado, valores))
+            nombre = str(c.get("nombre_producto") or "").strip()
+            if not nombre:
+                continue
+            if (c.get("pais"), c.get("empresa")) != ("ecuador", "Skretting"):
+                raise ValueError(f"{path.name}!{n}: solo filas ecuador/Skretting, no {c.get('pais')}/{c.get('empresa')}")
+            talla = tamano_pasante(c.get("tamano_pellet_mm"), nombre)
+            etapas = {col.removeprefix("etapa_") for col in schema.ETAPA_COLUMNS if c.get(col) is True}
+            tipo = c.get("tipo_presentacion")
+            row = dict(pais="ecuador", empresa="Skretting", nombre_producto=nombre,
+                       es_producto_de_salud=c.get("es_producto_de_salud"),
+                       tipo_presentacion=schema.normalize_presentacion(tipo) if tipo else None,
+                       proteina_pct=schema.normalize_proteina(c.get("proteina_pct")),
+                       tamano_pellet_mm=talla, etapa_skt=schema.etapa_skt_from_row(etapas, talla),
+                       **{col: c.get(col) if isinstance(c.get(col), bool) else None
+                          for col in schema.ETAPA_COLUMNS},
+                       _fuentes=[f"manual:{path.name}!{n}"])
+            row["particula_min_mm"], row["particula_max_mm"] = schema.parse_particula_range(talla)
+            escrito = c.get("etapa_skt")
+            if escrito and escrito != row["etapa_skt"]:
+                schema.registrar_conflicto(row, "etapa_skt", row["etapa_skt"], "regla_etapa_skt",
+                                           [(escrito, "manual"), (row["etapa_skt"], "regla")])
+            yield row
+    finally:
+        wb.close()
+
+
 def leer_web(carpeta):
     for fuente in FUENTES:
         with (carpeta / f"{fuente}.csv").open(encoding="utf-8-sig", newline="") as f:
@@ -213,7 +251,7 @@ def conciliar(filas):
 
 def publicar(pasante=PASANTE):
     filas = conciliar([*leer_web(ROOT / "data/processed/ecuador"), *leer_pasante(pasante),
-                       *leer_skretting(pasante)])
+                       *leer_skretting_manual(SKRETTING_MANUAL), *leer_skretting(pasante)])
     df = pd.DataFrame(filas)
     with tempfile.TemporaryDirectory(dir=CIERRE.parent) as tmp:
         libros = powerbi.escribir_todo(df, Path(tmp), human_path=None)

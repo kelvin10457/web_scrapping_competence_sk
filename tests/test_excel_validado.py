@@ -101,4 +101,4 @@ def test_req5_publicados_formateados_y_coherentes():
                 assert powerbi.etapa_skt_valida(f.etapa_skt, f.etapa_larva is True, pmin), (path.name, f.nombre_producto)
             assert "," not in str(f.tamano_pellet_mm)
             tipos_fuera += not pd.isna(f.tipo_presentacion) and f.tipo_presentacion not in schema.TIPO_PRESENTACION_OFICIAL
-    assert tipos_fuera == 20  # pendiente: specs/revision_pendiente.md
+    assert tipos_fuera == 0  # R18.3: los 4 valores pendientes entraron a la lista

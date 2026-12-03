@@ -169,5 +169,5 @@ Revisión independiente de `8fdc0ca`, `5015153`, `db5a5d2`, `c688b30` y `3a1e538
    - *`etapa_competidor` ignorada:* de las 5 filas, 3 la traían (engorde, precria, precria) y todas tienen tamaño, así que `etapa_skt` no cambia. Solo se pierden los booleanos.
 4. **Nuevo, para decidir:** con tamaño, un producto solo de `reproductores` cae en la banda (Strong Breed, Broodstock y, tras el hallazgo 1, Ez-mate/Redi-mate → `Grower`). La spec lo permite (el respaldo vacío solo aplica sin tamaño), pero quizás conviene dejar `etapa_skt` vacío para reproductores.
 
-## R18.2 — `tipo_presentacion` fuera de la lista oficial (2026-12-03)
+## ~~R18.2 — `tipo_presentacion` fuera de la lista oficial~~ (resuelto en R18.3: los 4 valores entraron a la lista)
 20 filas publicadas usan valores que no están en `schema.TIPO_PRESENTACION_OFICIAL`, y la validación de Excel las marca: Yorba (Micropellet 7, Migaja 7), Nicovita Ecuador (Microesferizado 3), ARY y Azteca (Micropellet 1 cada una), Megasupply México (Hojuela 1). Hay que decidir si se mapean (por ejemplo, Migaja → Granulado, Micropellet → Pellet) o si se agregan a la lista oficial.

@@ -254,6 +254,9 @@ TIPO_PRESENTACION_OFICIAL = {
     "Extruido", "Granulado", "Líquido", "Microencapsulado", "Microextruido",
     "Microgranulado", "Microparticulado", "Nauplios de artemia", "Otro", "Pellet", "Polvo",
     "Quistes de artemia", "Suspensión",
+    # R18.3 (usuario 2026-12-03): valores publicados por Yorba, ARY, Azteca,
+    # Megasupply y Nicovita Ecuador.
+    "Micropellet", "Migaja", "Microesferizado", "Hojuela",
 }
 
 
