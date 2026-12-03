@@ -23,7 +23,7 @@ El proyecto genera **un Excel por país y empresa** (`data/powerbi/<pais>/<empre
 
 `pais` es el país donde **se vende** el producto, no donde se fabrica.
 
-**Fuera de alcance:** scrapear Skretting (es la empresa del usuario), fuentes de pago (ImportGenius, Volza, etc.) y atributos de marketing. Skretting no aparece en las dos fuentes comerciales ecuatorianas disponibles.
+**Fuera de alcance:** scrapear Skretting (es la empresa del usuario), fuentes de pago (ImportGenius, Volza, etc.) y atributos de marketing. Excepción (R18.1): en Ecuador, `Skretting.xlsx` trae los SKUs de Skretting que el pasante usó como referencia en «Cuadro competidores Tabla», con sus propios atributos.
 
 ## Principios innegociables
 

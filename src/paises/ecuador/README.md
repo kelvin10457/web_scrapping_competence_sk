@@ -1,6 +1,6 @@
 # Ecuador
 
-Fuentes (`__init__.FUENTES`): nicovita, haid, aquaxcel, biomar, agripac, prilabsa y megasupply. Salida web: `data/processed/ecuador/`. La [carga comercial](../../../docs/powerbi.md) incorpora también al pasante.
+Fuentes (`__init__.FUENTES`): nicovita, haid, aquaxcel, biomar, agripac, prilabsa y megasupply. Salida web: `data/processed/ecuador/`. La [carga comercial](../../../docs/powerbi.md) incorpora también al pasante: `REPORTE DE COMPETENCIA` para los competidores y «Cuadro competidores Tabla» para `Skretting.xlsx` (R18.1, 29 SKUs, sin scraping).
 
 | Empresa | Módulo | Fuente | Notas |
 |---|---|---|---|

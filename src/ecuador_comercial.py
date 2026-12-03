@@ -17,7 +17,7 @@ import schema
 from paises.ecuador import FUENTES
 
 ROOT = Path(__file__).resolve().parents[1]
-PASANTE = ROOT / "data/fuentes/ecuador/BI202data_comparativa_por_SKU_y_competidores.xlsx"
+PASANTE = ROOT / "data/fuentes/ecuador/(BI)2026 data comparativa por SKU y competidores.xlsx"
 CIERRE = ROOT / "data/cierres/ecuador"
 AUDITORIA = ROOT / "data/cierres/evidencia_ecuador"
 MARCAS = {"BIOMAR": "BioMar", "HAID": "HAID", "AGRIPAC": "Agripac", "NICOVITA": "Nicovita",
@@ -43,7 +43,8 @@ def tamano_pasante(particula, nombre):
 def leer_pasante(path):
     wb = load_workbook(path, read_only=True, data_only=True)
     try:
-        filas = iter(wb["reporte_viejo"])
+        hoja = next(h for h in ("REPORTE DE COMPETENCIA", "reporte_viejo") if h in wb.sheetnames)
+        filas = iter(wb[hoja])
         encabezado = [str(c.value).strip() for c in next(filas)]
         for n, fila in enumerate(filas, 2):
             c = dict(zip(encabezado, fila))
@@ -79,13 +80,61 @@ def leer_pasante(path):
                        (True if schema.detect_es_producto_de_salud(nombre) else None),
                        tipo_presentacion=tipo, proteina_pct=grado, tamano_pellet_mm=talla,
                        etapa_skt=schema.etapa_skt_from_row(etapas, talla), **schema.columnas_etapa(etapas),
-                       _fuentes=[f"pasante:reporte_viejo!{n}"])
+                       _fuentes=[f"pasante:{hoja}!{n}"])
             row["particula_min_mm"], row["particula_max_mm"] = schema.parse_particula_range(talla)
             if regla == "nombre":
                 schema.registrar_conflicto(row, "proteina_pct", grado, regla, candidatos)
             yield row
     finally:
         wb.close()
+
+
+CUADRO = "Cuadro competidores Tabla"
+# Decisión del usuario 2026-12-03: la partícula de Elevia sin unidad es micras.
+MICRAS = {"Elevia"}
+
+
+def leer_skretting(path):
+    """R18.1: una fila por SKU Skretting (línea + tipo + partícula + proteína)
+    de las columnas propias de Skretting del cuadro del pasante. Las columnas
+    del competidor no se leen."""
+    wb = load_workbook(path, read_only=True, data_only=True)
+    try:
+        filas = iter(wb[CUADRO].iter_rows(values_only=True))
+        encabezado = [str(v or "").strip() for v in next(filas)]
+        skus = {}
+        for n, valores in enumerate(filas, 2):
+            c = dict(zip(encabezado, valores))
+            linea = str(c["Equivalencia Skretting"] or "").strip()
+            if not linea or linea.lower() == "ninguno":
+                continue
+            particula = str(c["Partícula Skretting"] or "").strip()
+            if linea in MICRAS and not re.search(r"mm|micras", particula, re.I):
+                particula += " micras"
+            talla = tamano_pasante(particula, linea)
+            proceso = str(c["Tipo de partícula"] or "").strip().lower()
+            tipo = schema.normalize_presentacion(PROCESOS.get(proceso, proceso.capitalize()))
+            grado = schema.normalize_proteina(c["Proteína Skretting (%)"])
+            row = skus.setdefault((linea, tipo, talla, grado), dict(
+                pais="ecuador", empresa="Skretting", nombre_producto=linea,
+                tipo_presentacion=tipo, proteina_pct=grado, tamano_pellet_mm=talla,
+                es_producto_de_salud=None, _etapas=set(), _fuentes=[]))
+            etapa = str(c["Etapa"] or "").strip()
+            if etapa.lower() == "salud":
+                row["es_producto_de_salud"] = True
+            elif schema.normalize_etapa(etapa):
+                row["_etapas"].add(schema.normalize_etapa(etapa))
+            row["_fuentes"].append(f"pasante:{CUADRO}!{n}")
+    finally:
+        wb.close()
+    for row in skus.values():
+        etapas = row.pop("_etapas")
+        if row["es_producto_de_salud"] is None and schema.detect_es_producto_de_salud(row["nombre_producto"]):
+            row["es_producto_de_salud"] = True
+        row.update(etapa_skt=schema.etapa_skt_from_row(etapas, row["tamano_pellet_mm"]),
+                   **schema.columnas_etapa(etapas))
+        row["particula_min_mm"], row["particula_max_mm"] = schema.parse_particula_range(row["tamano_pellet_mm"])
+        yield row
 
 
 def leer_web(carpeta):
@@ -163,7 +212,8 @@ def conciliar(filas):
 
 
 def publicar(pasante=PASANTE):
-    filas = conciliar([*leer_web(ROOT / "data/processed/ecuador"), *leer_pasante(pasante)])
+    filas = conciliar([*leer_web(ROOT / "data/processed/ecuador"), *leer_pasante(pasante),
+                       *leer_skretting(pasante)])
     df = pd.DataFrame(filas)
     with tempfile.TemporaryDirectory(dir=CIERRE.parent) as tmp:
         libros = powerbi.escribir_todo(df, Path(tmp), human_path=None)

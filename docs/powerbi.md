@@ -1,6 +1,6 @@
 # Power BI: cómo unir los Excel de competencia
 
-Los libros del **catálogo comercial de Ecuador** (`data/cierres/ecuador/`) tienen 16 columnas. La carga del 1 de diciembre reemplaza a la de 666 filas: usa únicamente nuestro scraping y la hoja `reporte_viejo` del pasante. Los de **Honduras, México, Nicaragua y Panamá** (`data/powerbi/<pais>/`) tienen las mismas 16 más `fuente_url`, de tipo texto.
+Los libros del **catálogo comercial de Ecuador** (`data/cierres/ecuador/`) tienen 16 columnas. La carga del 1 de diciembre reemplaza a la de 666 filas: usa únicamente nuestro scraping y la hoja `REPORTE DE COMPETENCIA` (antes `reporte_viejo`) del pasante. Desde R18.1 incluye `Skretting.xlsx`: los 29 SKUs de Skretting que el pasante usó como referencia en «Cuadro competidores Tabla», para comparar contra la competencia. Los de **Honduras, México, Nicaragua y Panamá** (`data/powerbi/<pais>/`) tienen las mismas 16 más `fuente_url`, de tipo texto.
 
 ## 1. Cargar Ecuador o combinar países
 
