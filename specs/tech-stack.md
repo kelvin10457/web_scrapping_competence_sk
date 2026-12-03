@@ -50,6 +50,8 @@ Las primeras 16 columnas son comunes. Ecuador conserva sólo esas 16; `src/ecuad
 
 Incluye las filas cargadas a mano (`competencia_human.xlsx`) para ese país y empresa.
 
+**Formato y validación (R18.2).** `powerbi._escribir_xlsx` escribe todos los libros (cierre de Ecuador incluido) con encabezado formateado, panel fijo, autofiltro y validación de datos de Excel en modo «Detener» en las filas 2–5000. Las reglas son: listas para `pais` y `tipo_presentacion` (`TIPO_PRESENTACION_OFICIAL`); valor lógico en las booleanas; `proteina_pct` 0–100; partícula 0–30 mm, con máx ≥ mín; `tamano_pellet_mm` sin coma y con formato texto; `etapa_skt` con la misma regla que `etapa_skt_from_row` (espejo en `powerbi.etapa_skt_valida`). `fuente_url` es texto libre. Cada columna tiene un mensaje de ayuda (`powerbi.AYUDA`).
+
 ### Columnas solo internas (CSV en `data/processed/<pais>/<empresa>.csv`)
 
 `empaque_kg` y `fecha_extraccion`, además de `_conflictos.csv` y `master.csv` (unión de todo, usada por la GUI y por `merge_human`). En Ecuador, `fuente_url` también queda sólo en los datos internos.
